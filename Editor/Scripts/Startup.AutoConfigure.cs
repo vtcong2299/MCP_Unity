@@ -12,7 +12,8 @@ namespace Feeder.MCP.Editor
     public static partial class Startup
     {
         // keyed by exe path so a package update that moves or renames the exe rewrites stdio agent configs in the same session
-        static string AutoConfigureSessionKey => $"Feeder.MCP.AutoConfigured.{McpServerManager.ExecutableFullPath}";
+        // vtc: auth trong key để đổi auth giữa phiên (migrate từ Matrix) vẫn ghi lại .mcp.json kèm token
+        static string AutoConfigureSessionKey => $"Feeder.MCP.AutoConfigured.{McpServerManager.ExecutableFullPath}.{MatrixPluginEditor.AuthOption}";
 
         /// <summary>
         /// Writes the MCP config file for every agent with the auto-configure flag enabled

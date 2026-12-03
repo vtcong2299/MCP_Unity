@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 1.0.1] - 2026-12-03
+
+### Fixed
+- Chuyển từ Matrix Bridge sang khi Editor đang mở: `.mcp.json` không được ghi lại kèm token nên agent bị từ chối (401) cho tới lần mở Editor sau.
+
 ## [VTC 1.0.0] - 2026-12-03
 
 Bản tách từ Matrix Bridge 2.0.0 (DigitalGhost2362/TheMatrix@bd6840d). Các mục dưới vẫn là của Matrix Bridge.
