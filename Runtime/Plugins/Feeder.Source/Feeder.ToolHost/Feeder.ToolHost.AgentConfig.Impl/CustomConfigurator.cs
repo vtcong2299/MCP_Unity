@@ -53,14 +53,14 @@ public sealed class CustomConfigurator : AiAgentConfigurator
 		};
 		if (transport == Consts.MCP.Server.TransportMethod.stdio)
 		{
-			string value = Consts.MCP.Server.Config(settings.ExecutableFullPath.Replace('\\', '/'), "Feeder-MCP", "mcpServers", settings.Port, settings.TimeoutMs).ToString();
+			string value = Consts.MCP.Server.Config(settings.ExecutableFullPath.Replace('\\', '/'), "UNITY-MCP", "mcpServers", settings.Port, settings.TimeoutMs).ToString();
 			list.Add(ConfigurationItem.Description("Copy paste the json into your MCP Client to configure it."));
 			list.Add(ConfigurationItem.ReadOnlyField(value));
 		}
 		else
 		{
 			list.Add(ConfigurationItem.Description("Copy paste the json into your MCP Client to configure it."));
-			list.Add(ConfigurationItem.ReadOnlyField("{\"mcpServers\":{\"Feeder-MCP\":{\"type\":\"http\",\"url\":\"" + settings.Host + "\"}}}"));
+			list.Add(ConfigurationItem.ReadOnlyField("{\"mcpServers\":{\"UNITY-MCP\":{\"type\":\"http\",\"url\":\"" + settings.Host + "\"}}}"));
 		}
 		return new ConfigurationSection[1]
 		{

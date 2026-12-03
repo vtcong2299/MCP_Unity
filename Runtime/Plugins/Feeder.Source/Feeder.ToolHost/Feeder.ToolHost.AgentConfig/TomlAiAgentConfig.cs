@@ -28,7 +28,7 @@ public class TomlAiAgentConfig : AiAgentConfig
 	{
 		get
 		{
-			string text = base.BodyPath + ".Feeder-MCP";
+			string text = base.BodyPath + ".UNITY-MCP";
 			StringBuilder stringBuilder = new StringBuilder();
 			stringBuilder.AppendLine("[" + text + "]");
 			foreach (string item in _properties.Keys.OrderBy<string, string>((string k) => k, StringComparer.Ordinal))
@@ -96,7 +96,7 @@ public class TomlAiAgentConfig : AiAgentConfig
 		_logger?.LogInformation("Configuring MCP client TOML with path: {ConfigPath} and bodyPath: {BodyPath}", base.ConfigPath, base.BodyPath);
 		try
 		{
-			string text = base.BodyPath + ".Feeder-MCP";
+			string text = base.BodyPath + ".UNITY-MCP";
 			if (!File.Exists(base.ConfigPath))
 			{
 				string directoryName = Path.GetDirectoryName(base.ConfigPath);
@@ -167,7 +167,7 @@ public class TomlAiAgentConfig : AiAgentConfig
 		}
 		try
 		{
-			string text = base.BodyPath + ".Feeder-MCP";
+			string text = base.BodyPath + ".UNITY-MCP";
 			List<string> list = ReadLines(base.ConfigPath, out string newline, out bool finalNewline);
 			bool flag = false;
 			int num = FindTomlSection(list, text);
@@ -222,7 +222,7 @@ public class TomlAiAgentConfig : AiAgentConfig
 		try
 		{
 			List<string> lines = File.ReadAllLines(base.ConfigPath).ToList();
-			string text = base.BodyPath + ".Feeder-MCP";
+			string text = base.BodyPath + ".UNITY-MCP";
 			if (FindTomlSection(lines, text) >= 0)
 			{
 				return true;
@@ -253,7 +253,7 @@ public class TomlAiAgentConfig : AiAgentConfig
 		try
 		{
 			List<string> lines = File.ReadAllLines(base.ConfigPath).ToList();
-			string sectionName = base.BodyPath + ".Feeder-MCP";
+			string sectionName = base.BodyPath + ".UNITY-MCP";
 			int num = FindTomlSection(lines, sectionName);
 			if (num < 0)
 			{

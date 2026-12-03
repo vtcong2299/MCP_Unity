@@ -400,7 +400,7 @@ Matrix only creates, edits and deletes things under names of its own:
 - the server lives in `Library/feeder-matrix` and the log in `Temp/feeder-matrix`;
 - tool usage stats go to `Library/MatrixUsage`;
 - the team's agent instructions, when you add them, are `ProjectSettings/Packages/com.feeder.mcp/AgentInstructions.md`;
-- its entry in `.mcp.json` and the other client configs is `Feeder-MCP`, and its environment
+- its entry in `.mcp.json` and the other client configs is `UNITY-MCP` (VTC MCP renames it from `Feeder-MCP`), and its environment
   variables start with `FEEDER_MATRIX_`;
 - its skill folders are `matrix-<tool>`;
 - its data types are in the `Feeder.MCP.Data` namespace;

@@ -5,7 +5,7 @@ mcpServers:
   - matrix-hc{{INDEX}}:
       type: http
       url: http://localhost:{{PORT}}/mcp
-disallowedTools: mcp__Feeder-MCP
+disallowedTools: mcp__UNITY-MCP
 ---
 
 You are play tester **hc{{INDEX}}** in Hyper Testing Mode (experimental). You drive exactly one Unity

@@ -27,7 +27,7 @@ public class JsonAiAgentConfig : AiAgentConfig
 		{
 			JsonObject value = BuildServerEntry();
 			string[] array = Consts.MCP.Server.BodyPathSegments(base.BodyPath);
-			JsonObject jsonObject = new JsonObject { ["Feeder-MCP"] = value };
+			JsonObject jsonObject = new JsonObject { ["UNITY-MCP"] = value };
 			for (int num = array.Length - 1; num >= 0; num--)
 			{
 				jsonObject = new JsonObject { [array[num]] = jsonObject };
@@ -137,8 +137,8 @@ public class JsonAiAgentConfig : AiAgentConfig
 				jsonObject2.Remove(propertyName);
 			}
 			RemoveDuplicateServerEntries(jsonObject2);
-			JsonObject jsonObject3 = jsonObject2["Feeder-MCP"]?.AsObject();
-			JsonObject jsonObject4 = (JsonObject)((jsonObject3 != null) ? jsonObject3 : (jsonObject2["Feeder-MCP"] = new JsonObject()));
+			JsonObject jsonObject3 = jsonObject2["UNITY-MCP"]?.AsObject();
+			JsonObject jsonObject4 = (JsonObject)((jsonObject3 != null) ? jsonObject3 : (jsonObject2["UNITY-MCP"] = new JsonObject()));
 			foreach (string item in _propertiesToRemove)
 			{
 				jsonObject4.Remove(item);
@@ -179,9 +179,9 @@ public class JsonAiAgentConfig : AiAgentConfig
 				return false;
 			}
 			bool flag = false;
-			if (jsonObject2["Feeder-MCP"] != null)
+			if (jsonObject2["UNITY-MCP"] != null)
 			{
-				jsonObject2.Remove("Feeder-MCP");
+				jsonObject2.Remove("UNITY-MCP");
 				flag = true;
 			}
 			string[] deprecatedMcpServerNames = AiAgentConfig.DeprecatedMcpServerNames;
@@ -240,7 +240,7 @@ public class JsonAiAgentConfig : AiAgentConfig
 			{
 				return false;
 			}
-			if (jsonObject2["Feeder-MCP"] != null)
+			if (jsonObject2["UNITY-MCP"] != null)
 			{
 				return true;
 			}
@@ -285,7 +285,7 @@ public class JsonAiAgentConfig : AiAgentConfig
 			{
 				return false;
 			}
-			JsonNode jsonNode = jsonObject2["Feeder-MCP"];
+			JsonNode jsonNode = jsonObject2["UNITY-MCP"];
 			if (jsonNode == null)
 			{
 				return false;
@@ -415,7 +415,7 @@ public class JsonAiAgentConfig : AiAgentConfig
 		List<string> list = new List<string>();
 		foreach (KeyValuePair<string, JsonNode> item in targetObj)
 		{
-			if (item.Key == "Feeder-MCP")
+			if (item.Key == "UNITY-MCP")
 			{
 				continue;
 			}

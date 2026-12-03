@@ -67,8 +67,8 @@ public sealed class CodexConfigurator : AiAgentConfigurator
 
 	protected override IReadOnlyList<ConfigurationSection> BuildSections(AgentConfiguratorSettings settings, Consts.MCP.Server.TransportMethod transport, ILogger? logger)
 	{
-		string text = string.Format("codex mcp add {0} \"{1}\" port={2} plugin-timeout={3} client-transport=stdio", "Feeder-MCP", settings.ExecutableFullPath, settings.Port, settings.TimeoutMs);
-		string text2 = "codex mcp add Feeder-MCP --url " + settings.Host;
+		string text = string.Format("codex mcp add {0} \"{1}\" port={2} plugin-timeout={3} client-transport=stdio", "UNITY-MCP", settings.ExecutableFullPath, settings.Port, settings.TimeoutMs);
+		string text2 = "codex mcp add UNITY-MCP --url " + settings.Host;
 		if (settings.IsHttpAuthRequired)
 		{
 			text += " --bearer-token-env-var=FEEDER_MCP_AUTH_TOKEN";

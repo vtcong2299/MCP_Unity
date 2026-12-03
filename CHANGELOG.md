@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 1.1.0] - 2026-12-03
+
+### Changed
+- Server hiện trong Claude Code và các agent với tên `UNITY-MCP`, tool đổi thành `mcp__UNITY-MCP__*`. Mục `Feeder-MCP` cũ trong `.mcp.json` và config agent khác được tự xoá ở lần ghi kế tiếp. Quyền đã cho phép theo tên cũ cần duyệt lại.
+
 ## [VTC 1.0.1] - 2026-12-03
 
 ### Fixed

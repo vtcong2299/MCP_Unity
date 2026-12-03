@@ -7,12 +7,12 @@ namespace Feeder.ToolHost.AgentConfig
 {
 public abstract class AiAgentConfig
 {
-	public static readonly string[] DeprecatedMcpServerNames = new string[0];
+	public static readonly string[] DeprecatedMcpServerNames = new string[] { "Feeder-MCP" };
 
-	public const string DefaultMcpServerName = "Feeder-MCP";
+	public const string DefaultMcpServerName = "UNITY-MCP";
 
 	// empty on purpose: an entry under another name that shares our command or url belongs to someone else
-	// (another tool, the user) and must never be removed; only the Feeder-MCP entry is ours
+	// (another tool, the user) and must never be removed; only the UNITY-MCP entry is ours
 	public static readonly string[] DefaultIdentityKeys = new string[0];
 
 	protected readonly List<string> _identityKeys = new List<string>(DefaultIdentityKeys);

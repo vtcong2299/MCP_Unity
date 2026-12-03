@@ -41,7 +41,7 @@ public sealed class ClaudeCodeConfigurator : AiAgentConfigurator
 		if (transport == Consts.MCP.Server.TransportMethod.stdio)
 		{
 			string text2 = (settings.IsStdioAuthRequired ? string.Format(" {0}={1} {2}={3}", "authorization", Consts.MCP.Server.AuthOption.required, "token", text) : string.Empty);
-			string value = string.Format("claude mcp add {0} \"{1}\" port={2} plugin-timeout={3} client-transport=stdio{4}", "Feeder-MCP", settings.ExecutableFullPath, settings.Port, settings.TimeoutMs, text2);
+			string value = string.Format("claude mcp add {0} \"{1}\" port={2} plugin-timeout={3} client-transport=stdio{4}", "UNITY-MCP", settings.ExecutableFullPath, settings.Port, settings.TimeoutMs, text2);
 			return new ConfigurationSection[2]
 			{
 				new ConfigurationSection("Start", expandedFirst: true, new ConfigurationItem[4]
@@ -61,7 +61,7 @@ public sealed class ClaudeCodeConfigurator : AiAgentConfigurator
 			};
 		}
 		string text3 = (isHttpAuthRequired ? (" --header \"Authorization: Bearer " + text + "\"") : string.Empty);
-		string value2 = "claude mcp add --transport http Feeder-MCP " + settings.Host + text3;
+		string value2 = "claude mcp add --transport http UNITY-MCP " + settings.Host + text3;
 		return new ConfigurationSection[2]
 		{
 			new ConfigurationSection("Start", expandedFirst: true, new ConfigurationItem[4]

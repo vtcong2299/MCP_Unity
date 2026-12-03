@@ -881,7 +881,7 @@ namespace Feeder.MCP.Editor
 
             var innerContent = new JsonObject
             {
-                ["Feeder-MCP"] = serverConfig
+                ["UNITY-MCP"] = serverConfig
             };
 
             // Build nested structure from innermost to outermost
@@ -936,7 +936,7 @@ namespace Feeder.MCP.Editor
 
             var innerContent = new JsonObject
             {
-                ["Feeder-MCP"] = serverConfig
+                ["UNITY-MCP"] = serverConfig
             };
 
             // Build nested structure from innermost to outermost

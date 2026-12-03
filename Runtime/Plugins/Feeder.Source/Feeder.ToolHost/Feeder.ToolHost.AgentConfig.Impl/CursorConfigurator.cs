@@ -39,7 +39,7 @@ public sealed class CursorConfigurator : AiAgentConfigurator
 
 	protected override IReadOnlyList<ConfigurationSection> BuildTroubleshootingSections(AgentConfiguratorSettings settings, Consts.MCP.Server.TransportMethod transport, ILogger? logger)
 	{
-		return AiAgentConfigurator.TroubleshootingSection("- '.cursor/mcp.json' file must have no json syntax errors.", "- Open Cursor settings window, go to 'MCP Servers' to restart Feeder-MCP or to get more information about the available MCP tools and the status of the server.");
+		return AiAgentConfigurator.TroubleshootingSection("- '.cursor/mcp.json' file must have no json syntax errors.", "- Open Cursor settings window, go to 'MCP Servers' to restart UNITY-MCP or to get more information about the available MCP tools and the status of the server.");
 	}
 }
 }

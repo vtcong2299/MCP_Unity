@@ -16,7 +16,7 @@ namespace Feeder.MCP.Editor.UI
     ///
     /// Configuration surface:
     /// - MCP entry: none. DeepSeek Harness does not read <c>.mcp.json</c> (it takes its MCP
-    ///   servers from its own plugin config), and that file's single <c>mcpServers.Feeder-MCP</c>
+    ///   servers from its own plugin config), and that file's single <c>mcpServers.UNITY-MCP</c>
     ///   entry belongs to Claude Code: sharing it made the two chips switch on and off together.
     /// - Skills: generated into the project's <c>.agents/skills</c> folder — the folder
     ///   DeepSeek Harness (and Codex-class agents) read skills from. Whether DeepSeek is on is

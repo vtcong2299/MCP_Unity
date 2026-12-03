@@ -82,7 +82,7 @@ public static class Consts
 
 			public const string DefaultBodyPath = "mcpServers";
 
-			public const string DefaultServerName = "Feeder-MCP";
+			public const string DefaultServerName = "UNITY-MCP";
 
 			public const string BodyPathDelimiter = "->";
 
@@ -91,7 +91,7 @@ public static class Consts
 				return bodyPath.Split("->");
 			}
 
-			public static JsonNode Config(string executablePath, string serverName = "Feeder-MCP", string bodyPath = "mcpServers", int port = 20000, int timeoutMs = 10000)
+			public static JsonNode Config(string executablePath, string serverName = "UNITY-MCP", string bodyPath = "mcpServers", int port = 20000, int timeoutMs = 10000)
 			{
 				string[] array = BodyPathSegments(bodyPath);
 				JsonObject jsonObject = new JsonObject();
