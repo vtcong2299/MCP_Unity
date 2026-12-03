@@ -310,7 +310,7 @@ namespace Feeder.MCP.Editor
             => Path.GetFullPath(
                 Path.Combine(
                     UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(McpServerManager).Assembly)?.resolvedPath
-                        ?? Path.GetFullPath("Packages/com.feeder.mcp"),
+                        ?? Path.GetFullPath("Packages/com.vtcong.mcp"),
                     "Server~",
                     PlatformName));
 
@@ -600,7 +600,7 @@ namespace Feeder.MCP.Editor
                     return FailInstall(
                         $"Bundled server payload missing. Expected '{BundledServerArchivePath}' " +
                         $"or development binary '{bundledBinary}'. Restore the 'Server~/{PlatformName}' " +
-                        "folder inside the com.feeder.mcp package.", unattended);
+                        "folder inside the com.vtcong.mcp package.", unattended);
                 }
 
                 var payloadSource = hasArchive ? BundledServerArchivePath : BundledServerFolderPath;
@@ -972,6 +972,12 @@ namespace Feeder.MCP.Editor
                 var owner = ServerOwnership.ClassifyProcess(process, ExecutableFolderRootPath);
                 if (ServerOwnership.CanAdopt(record, ServerOwnership.ReadStartTimeUtc(process), owner, MatrixPluginEditor.Port))
                 {
+                    if (ReplaceInsteadOfAdopt(process))
+                    {
+                        process.Dispose();
+                        ServerOwnership.DeleteRecord();
+                        return;
+                    }
                     Adopt(process);
                     _logger.LogInformation("Reconnected to existing MCP server process (PID: {pid})", record.pid);
                     return;
@@ -985,6 +991,25 @@ namespace Feeder.MCP.Editor
 
             process?.Dispose();
             ServerOwnership.DeleteRecord();
+        }
+
+        // vtc: server khởi động trước khi project được bật xác thực không kiểm tra token; dừng nó một lần để chạy lại với cấu hình mới
+        static bool ReplaceInsteadOfAdopt(Process process)
+        {
+            if (!SessionState.GetBool(MatrixPluginEditor.VtcReplaceServerKey, false))
+                return false;
+            SessionState.EraseBool(MatrixPluginEditor.VtcReplaceServerKey);
+            try
+            {
+                process.Kill();
+                process.WaitForExit(5000);
+                _logger.LogInformation("Stopped the MCP server started without authentication (PID: {pid}); a new one starts with it", process.Id);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogWarning("Could not stop the MCP server started without authentication: {message}", ex.Message);
+            }
+            return true;
         }
 
         /// <summary>Takes over a live server process that is confirmed to be this project's own.</summary>
@@ -1788,9 +1813,13 @@ namespace Feeder.MCP.Editor
             {
                 try
                 {
-                    Adopt(Process.GetProcessById(found.pid));
-                    _logger.LogInformation("Adopted this project's MCP server already listening on port {port} (PID: {pid})", port, found.pid);
-                    return true;
+                    var running = Process.GetProcessById(found.pid);
+                    if (!ReplaceInsteadOfAdopt(running))
+                    {
+                        Adopt(running);
+                        _logger.LogInformation("Adopted this project's MCP server already listening on port {port} (PID: {pid})", port, found.pid);
+                        return true;
+                    }
                 }
                 catch (Exception ex)
                 {

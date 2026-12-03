@@ -1,12 +1,12 @@
 {
-  "name": "com.feeder.mcp",
-  "displayName": "Matrix Bridge",
-  "version": "2.0.0",
+  "name": "com.vtcong.mcp",
+  "displayName": "VTC MCP",
+  "version": "1.0.0",
   "unity": "2022.3",
-  "description": "Matrix Bridge for Unity: a local MCP bridge with a status window and a bundled local server.",
-  "documentationUrl": "https://github.com/DigitalGhost2362/TheMatrix#readme",
-  "changelogUrl": "https://github.com/DigitalGhost2362/TheMatrix/blob/main/CHANGELOG.md",
-  "licensesUrl": "https://github.com/DigitalGhost2362/TheMatrix/blob/main/LICENSE.md",
+  "description": "MCP bridge cho Unity Editor, tach tu Matrix Bridge 2.0.0 (Feeder, MIT): bat xac thuc mac dinh, khong dua code vao ban build, chi kem server Windows va macOS.",
+  "documentationUrl": "https://github.com/vtcong2299/MCP_Unity#readme",
+  "changelogUrl": "https://github.com/vtcong2299/MCP_Unity/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/vtcong2299/MCP_Unity/blob/main/LICENSE.md",
   "keywords": [
     "unity",
     "mcp",
@@ -18,8 +18,7 @@
     "com.unity.test-framework": "1.1.33"
   },
   "author": {
-    "name": "Feeder",
-    "email": "bingo6xxx@gmail.com",
-    "url": "https://github.com/DigitalGhost2362"
+    "name": "vtcong2299",
+    "url": "https://github.com/vtcong2299"
   }
 }

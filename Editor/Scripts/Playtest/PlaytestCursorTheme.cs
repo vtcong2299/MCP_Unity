@@ -9,7 +9,7 @@ namespace Feeder.MCP.Editor.Playtest
     [CreateAssetMenu(menuName = "Matrix/Playtest Cursor Theme", fileName = "PlaytestCursorTheme")]
     public sealed class PlaytestCursorTheme : ScriptableObject
     {
-        const string DefaultFolder = "Packages/com.feeder.mcp/Editor/Playtest/Cursor/";
+        const string DefaultFolder = "Packages/com.vtcong.mcp/Editor/Playtest/Cursor/";
 
         [Tooltip("Shown while the cursor rests or moves.")]
         public Texture2D? idle;

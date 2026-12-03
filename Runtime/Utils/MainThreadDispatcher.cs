@@ -31,6 +31,12 @@ namespace Feeder.MCP.Runtime.Utils
             if (!Application.isPlaying)
                 return;
 
+#if UNITY_EDITOR
+            // vtc: không thêm GameObject vào scene đang chơi khi MCP chưa bật cho project này (cùng khoá với MatrixActivation)
+            if (!EditorPrefs.GetBool($"Feeder_Matrix_Enabled_{Application.dataPath}", false))
+                return;
+#endif
+
             var obj = new GameObject("Feeder.MainThreadDispatcher");
             instance = obj.AddComponent<MainThreadDispatcher>();
             DontDestroyOnLoad(obj);

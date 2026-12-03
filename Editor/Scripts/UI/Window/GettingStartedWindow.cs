@@ -243,7 +243,7 @@ namespace Feeder.MCP.Editor.UI
         static PackageInfo? Package => PackageInfo.FindForAssembly(typeof(GettingStartedWindow).Assembly);
 
         static string DocPath(string file)
-            => Path.Combine(Package?.resolvedPath ?? Path.GetFullPath("Packages/com.feeder.mcp"), "Documentation~", file);
+            => Path.Combine(Package?.resolvedPath ?? Path.GetFullPath("Packages/com.vtcong.mcp"), "Documentation~", file);
 
         static void OpenDoc(string file)
         {

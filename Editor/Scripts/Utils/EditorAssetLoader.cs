@@ -11,8 +11,8 @@ namespace Feeder.MCP.Editor.Utils
     /// </summary>
     public static class EditorAssetLoader
     {
-        private const string PackagePathPrefix = "Packages/com.feeder.mcp/";
-        private const string AssetsPathPrefix = "Packages/com.feeder.mcp/";
+        private const string PackagePathPrefix = "Packages/com.vtcong.mcp/";
+        private const string AssetsPathPrefix = "Packages/com.vtcong.mcp/";
         private const string LogoIconRelativePath = "Editor/Gizmos/logo_window_icon.png";
         private const string LogoOffIconRelativePath = "Editor/Gizmos/logo_window_icon_off.png";
 

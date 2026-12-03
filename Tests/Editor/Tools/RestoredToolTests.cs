@@ -149,12 +149,12 @@ namespace Feeder.MCP.Editor.Tests.Tools
             var path = Folder + "/T.mat";
             Mx.CreateAsset(new Material(Shader.Find("Hidden/InternalErrorShader")), path);
 
-            var result = assets.Delete(new[] { "Packages/com.feeder.mcp/package.json", "Assets", "Assets/../ProjectSettings/x.asset", Folder + "/Missing.mat", path });
+            var result = assets.Delete(new[] { "Packages/com.vtcong.mcp/package.json", "Assets", "Assets/../ProjectSettings/x.asset", Folder + "/Missing.mat", path });
 
             CollectionAssert.AreEqual(new[] { path }, result.DeletedPaths);
             Assert.AreEqual(4, result.Errors!.Count);
             Assert.IsFalse(File.Exists(path));
-            Assert.IsTrue(File.Exists("Packages/com.feeder.mcp/package.json"));
+            Assert.IsTrue(File.Exists("Packages/com.vtcong.mcp/package.json"));
         }
 
         [Test]

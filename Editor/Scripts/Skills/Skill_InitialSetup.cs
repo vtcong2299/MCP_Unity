@@ -13,7 +13,7 @@ namespace Feeder.MCP.Editor.API
         public static string Markdown => @"
 # Matrix Bridge - Initial Setup
 
-This project has the standalone `com.feeder.mcp` package installed. The package includes the local MCP server and does not require an additional package registry.
+This project has the standalone `com.vtcong.mcp` package installed. The package includes the local MCP server and does not require an additional package registry.
 
 ## Open The Bridge
 

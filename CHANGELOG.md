@@ -2,6 +2,23 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 1.0.0] - 2026-12-03
+
+Bản tách từ Matrix Bridge 2.0.0 (DigitalGhost2362/TheMatrix@bd6840d). Các mục dưới vẫn là của Matrix Bridge.
+
+### Added
+- Fast Play Mode: menu Tools > VTC MCP > Fast Play Mode và tool MCP `playmode-fast` (audit, on, off) bật vào Play không reload domain sau khi quét biến static chưa đặt lại.
+
+### Changed
+- Package `com.vtcong.mcp`, menu Tools > VTC MCP.
+- Xác thực bật mặc định. File cấu hình từ Matrix được chuyển một lần và server cũ được khởi động lại với token.
+- `Feeder.Fmp`, `Feeder.Json`, `Feeder.MCP.Player` chỉ biên dịch trong Editor, trừ khi có `VTC_MCP_PLAYER`.
+- Không tự cấu hình DeepSeek.
+- Bộ theo dõi build job và `Feeder.MainThreadDispatcher` chỉ chạy khi MCP đã bật.
+
+### Removed
+- Server Linux x64.
+
 ## [2.0.0] - 2026-11-25
 
 ### Added

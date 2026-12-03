@@ -56,7 +56,7 @@ namespace Feeder.MCP.Editor.HyperTesting
             get
             {
                 var info = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(HyperTestingWorkspace).Assembly);
-                var root = info?.resolvedPath ?? Path.GetFullPath("Packages/com.feeder.mcp");
+                var root = info?.resolvedPath ?? Path.GetFullPath("Packages/com.vtcong.mcp");
                 return Path.Combine(root, "HyperTesting~");
             }
         }

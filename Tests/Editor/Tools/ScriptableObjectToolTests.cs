@@ -109,7 +109,7 @@ namespace Feeder.MCP.Editor.Tests.Tools
         [Test]
         public void Set_RefusesPackagesAndMissingAssets()
         {
-            Assert.Throws<ToolCallerException>(() => tool.Set("Packages/com.feeder.mcp/package.json", new[] { "a=1" }));
+            Assert.Throws<ToolCallerException>(() => tool.Set("Packages/com.vtcong.mcp/package.json", new[] { "a=1" }));
             Assert.Throws<ArgumentException>(() => tool.Set(Root + "/None.asset", new[] { "a=1" }));
         }
 

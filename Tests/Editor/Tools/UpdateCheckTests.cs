@@ -8,7 +8,7 @@ namespace Feeder.MCP.Editor.Tests.Tools
 {
     public sealed class UpdateCheckTests
     {
-        [TestCase("com.feeder.mcp@https://github.com/org/TheMatrix.git?path=/Packages/com.feeder.mcp#main", "https://github.com/org/TheMatrix.git")]
+        [TestCase("com.feeder.mcp@https://github.com/org/TheMatrix.git?path=/Packages/com.vtcong.mcp#main", "https://github.com/org/TheMatrix.git")]
         [TestCase("com.feeder.mcp@https://github.com/org/TheMatrix.git", "https://github.com/org/TheMatrix.git")]
         [TestCase("com.feeder.mcp@git+https://host/x.git#1.2.3", "https://host/x.git")]
         [TestCase("com.feeder.mcp@git@github.com:org/x.git?path=/p", "git@github.com:org/x.git")]

@@ -56,9 +56,12 @@ namespace Feeder.MCP
             public LogLevel LogLevel { get; set; } = LogLevel.Warning;
             public bool KeepServerRunning { get; set; } = false;
             public TransportMethod TransportMethod { get; set; } = TransportMethod.streamableHttp;
-            public AuthOption AuthOption { get; set; } = AuthOption.none;
+            public AuthOption AuthOption { get; set; } = AuthOption.required;
+
+            // vtc: 0 = file cấu hình từ Matrix gốc, chưa qua bước chuyển đổi của VTC MCP
+            public int VtcConfigVersion { get; set; }
             public List<McpFeature> Tools { get; set; } = new();
-            public Dictionary<string, bool> SkillAutoGenerate { get; set; } = new() { ["claude-code"] = true, ["deepseek"] = true };
+            public Dictionary<string, bool> SkillAutoGenerate { get; set; } = new() { ["claude-code"] = true };
 
             /// <summary>How long a tool call waits for the editor to reconnect after a domain reload. Read when the server starts.</summary>
             public int ReconnectGraceMs { get; set; } = DefaultReconnectGraceMs;
@@ -78,7 +81,7 @@ namespace Feeder.MCP
             /// Defaults to enabled for Claude Code and DeepSeek, and only takes effect once Matrix
             /// has been turned on for the project.
             /// </summary>
-            public Dictionary<string, bool> AgentAutoConfigure { get; set; } = new() { ["claude-code"] = true, ["deepseek"] = true };
+            public Dictionary<string, bool> AgentAutoConfigure { get; set; } = new() { ["claude-code"] = true };
 
             /// <summary>
             /// When non-null, only the tools whose names appear in this list are enabled;
@@ -102,10 +105,10 @@ namespace Feeder.MCP
                 GenerateSkillFiles = false;
                 SkillsPath = ".claude/skills"; // default skills location for Claude Code
                 SkillTools = DefaultSkillTools;
-                SkillAutoGenerate = new() { ["claude-code"] = true, ["deepseek"] = true };
-                AgentAutoConfigure = new() { ["claude-code"] = true, ["deepseek"] = true };
+                SkillAutoGenerate = new() { ["claude-code"] = true };
+                AgentAutoConfigure = new() { ["claude-code"] = true };
                 TransportMethod = TransportMethod.streamableHttp;
-                AuthOption = AuthOption.none;
+                AuthOption = AuthOption.required;
                 LogLevel = LogLevel.Warning;
                 TimeoutMs = Consts.Hub.DefaultTimeoutMs;
                 ReconnectGraceMs = DefaultReconnectGraceMs;

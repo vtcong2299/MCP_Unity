@@ -36,7 +36,7 @@ namespace Feeder.MCP.Editor.UI
         private const float MaxSpeed = 22f;
         private const float MutateChance = 0.02f;
 
-        private const string ShaderPath = "Packages/com.feeder.mcp/Editor/UI/FeederMatrixGlyph.shader";
+        private const string ShaderPath = "Packages/com.vtcong.mcp/Editor/UI/FeederMatrixGlyph.shader";
 
         public static readonly Color HeadColor = new Color(0.78f, 1f, 0.82f, 1f);
         public static readonly Color TrailColor = new Color(0.13f, 0.94f, 0.27f, 1f);

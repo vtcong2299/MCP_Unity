@@ -259,6 +259,10 @@ namespace Feeder.MCP.Editor.API
                 return;
             _nextPoll = now + PollSeconds;
 
+            // vtc: chỉ MCP đang bật mới tạo được build job; project chưa bật thì không đọc file mỗi 2 giây
+            if (!MatrixActivation.IsEnabled)
+                return;
+
             var record = BuildJobStore.Read();
             if (record == null || record.IsTerminal || BuildJobRunner.Executing || BuildPipeline.isBuildingPlayer)
             {

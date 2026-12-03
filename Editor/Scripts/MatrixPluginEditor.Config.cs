@@ -15,6 +15,8 @@ namespace Feeder.MCP
         public static string ResourcesFileName => "Feeder-MCP-Config";
 
         const int LegacyDefaultTimeoutMs = 10000;
+        const int CurrentVtcConfigVersion = 1;
+        internal const string VtcReplaceServerKey = "VtcMcp_ReplaceServerOnce";
 
         /// <summary>
         /// Project-relative path used by Unity's AssetDatabase API.
@@ -96,7 +98,7 @@ namespace Feeder.MCP
                 {
                     _logger.LogWarning("{method}: <color=orange><b>Creating {file}</b> file at <i>{path}</i></color>",
                         nameof(GetOrCreateConfig), ResourcesFileName, AssetsFilePath);
-                    config = new UnityConnectionConfig();
+                    config = new UnityConnectionConfig { VtcConfigVersion = CurrentVtcConfigVersion };
                     wasCreated = true;
                 }
                 if (string.IsNullOrEmpty(config.LocalToken))
@@ -136,6 +138,23 @@ namespace Feeder.MCP
                         config.SkillsPath = normalizedSkills;
                         wasCreated = true;
                     }
+                }
+
+                // vtc: project chuyển từ Matrix gốc còn tắt xác thực và tự cấu hình DeepSeek; sửa một lần.
+                // server đang chạy được khởi động không có xác thực nên phải thay, không nhận lại
+                if (config.VtcConfigVersion < CurrentVtcConfigVersion)
+                {
+                    if (config.AuthOption != Feeder.ToolHost.Common.Consts.MCP.Server.AuthOption.required)
+                    {
+                        config.AuthOption = Feeder.ToolHost.Common.Consts.MCP.Server.AuthOption.required;
+#if UNITY_EDITOR
+                        UnityEditor.SessionState.SetBool(VtcReplaceServerKey, true);
+#endif
+                    }
+                    config.AgentAutoConfigure?.Remove("deepseek");
+                    config.SkillAutoGenerate?.Remove("deepseek");
+                    config.VtcConfigVersion = CurrentVtcConfigVersion;
+                    wasCreated = true;
                 }
 
                 return config;

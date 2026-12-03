@@ -72,7 +72,7 @@ namespace Feeder.MCP.Editor.Tests.Tools
 
             Assert.IsFalse(File.Exists(path));
             Assert.Throws<ToolCallerException>(() => Mx.TrashAsset("Assets"));
-            Assert.Throws<ToolCallerException>(() => Mx.TrashAsset("Packages/com.feeder.mcp/package.json"));
+            Assert.Throws<ToolCallerException>(() => Mx.TrashAsset("Packages/com.vtcong.mcp/package.json"));
         }
 
         [Test]

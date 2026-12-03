@@ -12,7 +12,7 @@ namespace Feeder.MCP.Editor.Tests.RefTypes
 {
     public sealed class ObjectRefTests
     {
-        const string ScriptAssetPath = "Packages/com.feeder.mcp/Editor/Scripts/MatrixActivation.cs";
+        const string ScriptAssetPath = "Packages/com.vtcong.mcp/Editor/Scripts/MatrixActivation.cs";
 
         GameObject? _go;
 
