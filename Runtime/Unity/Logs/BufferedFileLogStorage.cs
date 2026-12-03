@@ -1,0 +1,191 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Feeder.Json;
+using System.Threading.Tasks;
+using Feeder.Logging;
+using UnityEngine;
+
+namespace Feeder.MCP
+{
+    using ILogger = Feeder.Logging.ILogger;
+    public class BufferedFileLogStorage : FileLogStorage
+    {
+        protected readonly int _flushEntriesThreshold;
+        protected readonly LogEntry[] _logEntriesBuffer;
+        protected int _logEntriesBufferLength;
+
+        public BufferedFileLogStorage(
+            ILogger? logger = null,
+            int flushEntriesThreshold = 100,
+            string? cacheFilePath = null,
+            string? cacheFileName = null,
+            int fileBufferSize = 4096,
+            int maxFileSizeMB = DefaultMaxFileSizeMB,
+            JsonSerializerOptions? jsonOptions = null)
+            : base(logger, cacheFilePath, cacheFileName, fileBufferSize, maxFileSizeMB, jsonOptions)
+        {
+            if (flushEntriesThreshold <= 0)
+                throw new ArgumentOutOfRangeException(nameof(flushEntriesThreshold), "Flush entries threshold must be greater than zero.");
+
+            _flushEntriesThreshold = flushEntriesThreshold;
+            _logEntriesBuffer = new LogEntry[flushEntriesThreshold];
+            _logEntriesBufferLength = 0;
+        }
+
+        protected override void FlushCore()
+        {
+            lock (_fileMutex)
+            {
+                // Flush buffered entries to file
+                if (_logEntriesBufferLength > 0)
+                {
+                    var entriesToFlush = new LogEntry[_logEntriesBufferLength];
+                    Array.Copy(_logEntriesBuffer, entriesToFlush, _logEntriesBufferLength);
+                    WriteEntries(entriesToFlush);
+                    _logEntriesBufferLength = 0;
+                }
+                fileWriteStream?.Flush();
+            }
+        }
+        public override Task FlushAsync()
+        {
+            if (_isDisposed.Value)
+            {
+                _logger.LogWarning("{method} called but already disposed, ignored.",
+                    nameof(FlushAsync));
+                return Task.CompletedTask;
+            }
+            lock (_fileMutex)
+            {
+                // Flush buffered entries to file
+                if (_logEntriesBufferLength > 0)
+                {
+                    var entriesToFlush = new LogEntry[_logEntriesBufferLength];
+                    Array.Copy(_logEntriesBuffer, entriesToFlush, _logEntriesBufferLength);
+                    base.AppendInternal(entriesToFlush);
+                    _logEntriesBufferLength = 0;
+                }
+                fileWriteStream?.Flush();
+            }
+            return Task.CompletedTask;
+        }
+
+        protected override void AppendInternal(params LogEntry[] entries)
+        {
+            if (_isDisposed.Value)
+            {
+                _logger.LogWarning("{method} called but already disposed, ignored.",
+                    nameof(AppendInternal));
+                return;
+            }
+            if (_logEntriesBufferLength >= _flushEntriesThreshold)
+            {
+                base.AppendInternal(_logEntriesBuffer);
+                _logEntriesBufferLength = 0;
+            }
+            foreach (var entry in entries)
+            {
+                _logEntriesBuffer[_logEntriesBufferLength] = entry;
+                _logEntriesBufferLength++;
+
+                if (_logEntriesBufferLength >= _flushEntriesThreshold)
+                {
+                    base.AppendInternal(_logEntriesBuffer);
+                    _logEntriesBufferLength = 0;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Closes and disposes the current file stream if open. Clears the log cache file.
+        /// </summary>
+        public override void Clear()
+        {
+            if (_isDisposed.Value)
+            {
+                _logger.LogWarning("{method} called but already disposed, ignored.",
+                    nameof(Clear));
+                return;
+            }
+            lock (_fileMutex)
+            {
+                fileWriteStream?.Close();
+                fileWriteStream?.Dispose();
+                fileWriteStream = null;
+                _logEntriesBufferLength = 0;
+
+                if (File.Exists(filePath))
+                    File.Delete(filePath);
+
+                if (File.Exists(filePath))
+                    _logger.LogError("Failed to delete cache file: {file}", filePath);
+            }
+        }
+
+        public override LogEntry[] Query(
+            int maxEntries = 100,
+            LogType? logTypeFilter = null,
+            bool includeStackTrace = false,
+            int lastMinutes = 0,
+            DateTime? since = null,
+            Func<LogEntry, bool>? filter = null)
+        {
+            if (_isDisposed.Value)
+            {
+                _logger.LogWarning("{method} called but already disposed, ignored.",
+                    nameof(Query));
+                return Array.Empty<LogEntry>();
+            }
+            lock (_fileMutex)
+            {
+                return QueryInternal(maxEntries, logTypeFilter, includeStackTrace, lastMinutes, since, filter);
+            }
+        }
+
+        protected override LogEntry[] QueryInternal(
+            int maxEntries = 100,
+            LogType? logTypeFilter = null,
+            bool includeStackTrace = false,
+            int lastMinutes = 0,
+            DateTime? since = null,
+            Func<LogEntry, bool>? filter = null)
+        {
+            var result = new List<LogEntry>();
+            var cutoffTime = Cutoff(lastMinutes, since);
+
+            // 1. Get from buffer (Newest are at the end of buffer)
+            for (int i = _logEntriesBufferLength - 1; i >= 0; i--)
+            {
+                var entry = _logEntriesBuffer[i];
+                if (cutoffTime.HasValue && entry.Timestamp < cutoffTime.Value)
+                    return result.AsEnumerable().Reverse().ToArray();
+
+                if (logTypeFilter.HasValue && entry.LogType != logTypeFilter.Value)
+                    continue;
+
+                if (filter != null && !filter(entry))
+                    continue;
+
+                result.Add(entry);
+                if (result.Count >= maxEntries)
+                    return result.AsEnumerable().Reverse().ToArray();
+            }
+
+            // 2. Exit if we already have enough entries
+            var neededLogsCount = maxEntries - result.Count;
+            if (neededLogsCount <= 0)
+                return result.AsEnumerable().Reverse().ToArray();
+
+            result.Reverse();
+
+            // 3. Get from file: older than everything in the buffer, so it goes first
+            var fileEntries = base.QueryInternal(neededLogsCount, logTypeFilter, includeStackTrace, lastMinutes, since, filter);
+            return fileEntries.Concat(result).ToArray();
+        }
+
+        ~BufferedFileLogStorage() => Dispose();
+    }
+}

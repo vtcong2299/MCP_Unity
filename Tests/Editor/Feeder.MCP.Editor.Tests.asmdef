@@ -1,0 +1,32 @@
+{
+    "name": "Feeder.MCP.Editor.Tests",
+    "rootNamespace": "Feeder.MCP.Editor.Tests",
+    "references": [
+        "Feeder.MCP.Editor",
+        "Feeder.MCP.Runtime",
+        "Feeder.ToolHost",
+        "Feeder.ToolHost.Common",
+        "Feeder.Reflect",
+        "Feeder.Json",
+        "Feeder.Logging",
+        "Feeder.Rx",
+        "Feeder.Fmp",
+        "Feeder.MCP.Player"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

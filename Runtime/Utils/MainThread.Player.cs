@@ -1,0 +1,44 @@
+#if !UNITY_EDITOR
+#nullable enable
+using System;
+using System.Threading.Tasks;
+using Feeder.Reflect.Utils;
+using UnityEngine;
+
+namespace Feeder.MCP.Runtime.Utils
+{
+    public static class MainThreadInstaller
+    {
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        public static void Init() => MainThread.Instance = new UnityMainThread();
+    }
+    public class UnityMainThread : MainThread
+    {
+        public override bool IsMainThread => MainThreadDispatcher.IsMainThread;
+
+        public override Task<T> RunAsync<T>(Func<T> func)
+            => MainThreadDispatcher.IsMainThread ? Task.FromResult(func()) : Dispatch(func);
+
+        public override Task RunAsync(Action action)
+        {
+            if (MainThreadDispatcher.IsMainThread)
+            {
+                action();
+                return Task.CompletedTask;
+            }
+            return Dispatch(() => { action(); return true; });
+        }
+
+        static Task<T> Dispatch<T>(Func<T> body)
+        {
+            var tcs = new TaskCompletionSource<T>();
+            MainThreadDispatcher.Enqueue(() =>
+            {
+                try { tcs.SetResult(body()); }
+                catch (Exception ex) { tcs.SetException(ex); }
+            });
+            return tcs.Task;
+        }
+    }
+}
+#endif

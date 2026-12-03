@@ -1,0 +1,39 @@
+{
+    "name": "Feeder.MCP.Editor",
+    "rootNamespace": "Feeder.MCP.Editor",
+    "references": [
+        "Feeder.MCP.Runtime",
+        "Feeder.Reflect",
+        "Feeder.ToolHost.Common",
+        "Feeder.ToolHost",
+        "Feeder.Json",
+        "Feeder.Logging",
+        "Feeder.Rx",
+        "Feeder.Fmp",
+        "Feeder.MCP.Player",
+        "UnityEngine.UI",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "1.0.0",
+            "define": "MATRIX_UGUI"
+        },
+        {
+            "name": "com.unity.inputsystem",
+            "expression": "1.0.0",
+            "define": "MATRIX_INPUT_SYSTEM"
+        }
+    ],
+    "noEngineReferences": false
+}

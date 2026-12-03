@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Feeder.Matrix</RootNamespace>
+    <AssemblyName>feeder-mcp-server</AssemblyName>
+    <Version>0.9.1</Version>
+    <AssemblyVersion>0.8.0.0</AssemblyVersion>
+    <FileVersion>0.8.0.0</FileVersion>
+    <Authors>Feeder</Authors>
+    <Company>Feeder</Company>
+    <Product>Feeder MCP Server</Product>
+    <AssemblyTitle>Feeder MCP Server</AssemblyTitle>
+    <Description>Local Model Context Protocol matrix for Matrix Bridge and Unity.</Description>
+    <Copyright>Copyright © 2026 Feeder</Copyright>
+    <RepositoryUrl>https://github.com/DigitalGhost2362/TheMatrix</RepositoryUrl>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <!-- invariant globalization never loads localized resources; keeps the compiler's locales out of the exe -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ModelContextProtocol.AspNetCore" Version="1.4.1" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="10.0.14" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.6.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Feeder.Matrix.UnitTests" />
+    <InternalsVisibleTo Include="Feeder.Matrix.CompileTests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Feeder.Matrix.Protocol\Feeder.Matrix.Protocol.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Feeder.StdioShim\MatrixRelay.cs" Link="Stdio\MatrixRelay.cs" />
+  </ItemGroup>
+</Project>

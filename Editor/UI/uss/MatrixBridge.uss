@@ -1,0 +1,500 @@
+.mb-root {
+    flex-grow: 1;
+    overflow: hidden;
+    background-color: rgb(2, 6, 4);
+    color: rgb(146, 238, 166);
+}
+
+.mb-rain {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.mb-menu {
+    position: absolute;
+    top: 6px;
+    right: 10px;
+    height: 18px;
+    padding: 0 4px;
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 3px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(63, 143, 93);
+    transition-property: color;
+    transition-duration: 0.18s;
+}
+
+.mb-menu:hover {
+    color: rgb(0, 255, 65);
+}
+
+.mb-core {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 44px;
+    justify-content: center;
+    align-items: center;
+}
+
+.mb-kicker {
+    margin: 0 0 8px 0;
+    font-size: 10px;
+    letter-spacing: 6px;
+    -unity-text-align: middle-center;
+    color: rgb(63, 143, 93);
+    text-shadow: 0 0 5px rgba(2, 6, 4, 0.95);
+}
+
+.mb-state {
+    margin: 0;
+    padding: 2px 14px 2px 22px;
+    font-size: 26px;
+    letter-spacing: 8px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    transition-property: color, scale;
+    transition-duration: 0.25s, 0.15s;
+}
+
+.mb-state:hover {
+    scale: 1.04 1.04;
+}
+
+.mb-state--offline {
+    color: rgb(75, 122, 94);
+    text-shadow: 0 0 6px rgba(2, 6, 4, 0.95);
+}
+
+.mb-state--linking {
+    color: rgb(184, 255, 176);
+    text-shadow: 0 0 6px rgba(2, 6, 4, 0.95);
+}
+
+.mb-state--online {
+    color: rgb(0, 255, 65);
+    text-shadow: 0 0 12px rgba(0, 255, 65, 0.65);
+}
+
+.mb-state--working {
+    color: rgb(170, 255, 230);
+    text-shadow: 0 0 16px rgba(80, 255, 200, 0.8);
+}
+
+.mb-state--playtest {
+    color: rgb(255, 196, 64);
+    letter-spacing: 4px;
+    text-shadow: 0 0 14px rgba(255, 196, 64, 0.7);
+}
+
+.mb-state--fault {
+    color: rgb(255, 124, 96);
+    text-shadow: 0 0 6px rgba(2, 6, 4, 0.95);
+}
+
+.mb-address {
+    margin: 10px 0 0 0;
+    font-size: 12px;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+    color: rgb(79, 174, 120);
+    text-shadow: 0 0 5px rgba(2, 6, 4, 0.95);
+}
+
+.mb-port {
+    width: 110px;
+    margin: 8px 0 0 0;
+}
+
+.mb-port .unity-base-text-field__input {
+    background-color: rgba(2, 27, 11, 0.85);
+    color: rgb(176, 255, 196);
+    border-width: 0 0 1px 0;
+    border-color: rgb(0, 255, 65);
+    border-radius: 0;
+    -unity-text-align: middle-center;
+}
+
+.mb-note {
+    display: none;
+    margin: 6px 0 0 0;
+    min-height: 12px;
+    max-width: 92%;
+    white-space: normal;
+    font-size: 10px;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+    color: rgb(255, 209, 99);
+    text-shadow: 0 0 5px rgba(2, 6, 4, 0.95);
+}
+
+.mb-note--visible {
+    display: flex;
+}
+
+.mb-lock {
+    display: none;
+    margin: 10px 0 0 0;
+    max-width: 94%;
+    white-space: normal;
+    font-size: 11px;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+    color: rgb(79, 174, 120);
+    text-shadow: 0 0 5px rgba(2, 6, 4, 0.95);
+}
+
+.mb-lock--visible {
+    display: flex;
+}
+
+.mb-lock--agent {
+    color: rgb(255, 196, 64);
+}
+
+.mb-lock--outside {
+    color: rgb(255, 209, 99);
+}
+
+.mb-lock--over {
+    color: rgb(255, 124, 96);
+}
+
+.mb-lock--blocking {
+    color: rgb(255, 84, 64);
+    -unity-font-style: bold;
+}
+
+.mb-queue {
+    display: none;
+    margin: 10px 0 0 0;
+    width: 94%;
+}
+
+.mb-queue--visible {
+    display: flex;
+}
+
+.mb-queue__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1px 0 0 0;
+    font-size: 9.5px;
+    letter-spacing: 2px;
+    color: rgb(63, 143, 93);
+    text-shadow: 0 0 5px rgba(2, 6, 4, 0.95);
+}
+
+.mb-track {
+    height: 70px;
+    margin: 2px 0 0 0;
+    overflow: hidden;
+}
+
+.mb-track__rail {
+    position: absolute;
+    left: 0;
+    top: 66px;
+    height: 1px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.mb-track__label {
+    position: absolute;
+    top: 1px;
+    -unity-font-style: bold;
+    margin: 0;
+    padding: 0;
+    font-size: 9.5px;
+    letter-spacing: 2px;
+}
+
+.mb-track__label--lock {
+    color: rgb(255, 196, 64);
+}
+
+.mb-track__label--queue {
+    color: rgb(63, 143, 93);
+}
+
+.mb-track__drop {
+    position: absolute;
+    top: 14px;
+    width: 1px;
+    height: 14px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.mb-car {
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 118px;
+    height: 40px;
+    padding: 4px 9px 4px 7px;
+    border-width: 1px 0 1px 2px;
+    border-left-color: rgb(0, 255, 65);
+    border-top-color: rgba(0, 255, 65, 0.22);
+    border-bottom-color: rgba(0, 255, 65, 0.08);
+    background-color: rgb(1, 12, 5);
+    transition-property: translate, opacity, scale, border-color, background-color;
+    transition-duration: 0.36s, 0.26s, 0.2s, 0.2s, 0.2s;
+    transition-timing-function: ease-out-cubic;
+}
+
+.mb-car__clip {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.mb-car__glow {
+    display: none;
+    position: absolute;
+    left: -14px;
+    top: -13px;
+    right: -12px;
+    bottom: -13px;
+}
+
+.mb-car--holder .mb-car__glow {
+    display: flex;
+}
+
+.mb-car__rain {
+    position: absolute;
+    top: 0;
+    width: 10px;
+    margin: 0;
+    padding: 0;
+    font-size: 9px;
+    -unity-text-align: upper-center;
+    color: rgba(0, 255, 65, 0.2);
+}
+
+.mb-car--holder .mb-car__rain {
+    color: rgba(255, 196, 64, 0.22);
+}
+
+.mb-car__name,
+.mb-car__sub {
+    margin: 0;
+    text-shadow: 0 0 3px rgb(0, 0, 0);
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition-property: color;
+    transition-duration: 0.2s;
+}
+
+.mb-car__name {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: rgb(176, 255, 196);
+}
+
+.mb-car__sub {
+    font-size: 11px;
+    color: rgb(63, 143, 93);
+}
+
+.mb-car__x {
+    display: none;
+    position: absolute;
+    top: 1px;
+    right: 2px;
+    padding: 0 3px 0 3px;
+    margin: 0;
+    font-size: 10px;
+    color: rgb(255, 209, 99);
+    background-color: rgb(1, 12, 5);
+}
+
+.mb-car--waiter:hover .mb-car__x {
+    display: flex;
+}
+
+.mb-car__x:hover {
+    background-color: rgba(255, 209, 99, 0.3);
+}
+
+.mb-car--holder {
+    border-left-color: rgb(255, 196, 64);
+    border-top-color: rgba(255, 196, 64, 0.3);
+    border-bottom-color: rgba(0, 0, 0, 0);
+    background-color: rgb(13, 8, 0);
+}
+
+.mb-car--holder .mb-car__name {
+    text-shadow: 0 0 8px rgba(255, 196, 64, 0.55);
+}
+
+.mb-car--holder .mb-car__sub {
+    text-shadow: 0 0 3px rgb(0, 0, 0);
+}
+
+.mb-car--holder .mb-car__name {
+    color: rgb(255, 196, 64);
+}
+
+.mb-car--holder .mb-car__sub {
+    color: rgb(184, 145, 58);
+}
+
+.mb-car--holder:hover {
+    background-color: rgb(30, 20, 2);
+}
+
+.mb-car--over {
+    border-left-color: rgb(255, 124, 96);
+}
+
+.mb-car--over .mb-car__name {
+    color: rgb(255, 124, 96);
+}
+
+.mb-car--blocking {
+    border-left-color: rgb(255, 84, 64);
+    border-left-width: 3px;
+}
+
+.mb-car--blocking .mb-car__name {
+    color: rgb(255, 84, 64);
+}
+
+.mb-car--pop {
+    scale: 1.07 1.07;
+}
+
+.mb-car--leaving {
+    scale: 0.92 0.92;
+    transition-timing-function: ease-in-cubic;
+}
+
+/* the cars past the last row, as one */
+.mb-car--more {
+    align-items: center;
+    justify-content: center;
+    border-left-color: rgba(0, 255, 65, 0.45);
+}
+
+/* a pet rides on the roof, beside the LOCK / QUEUE label: the track grows only while one is shown */
+.mb-track--pets {
+    height: 88px;
+}
+
+.mb-track--pets .mb-track__rail {
+    top: 84px;
+}
+
+.mb-track--pets .mb-track__label {
+    top: 19px;
+}
+
+.mb-track--pets .mb-track__drop {
+    top: 32px;
+}
+
+.mb-track--pets .mb-car {
+    top: 36px;
+}
+
+.mb-car__pet {
+    position: absolute;
+    right: 4px;
+    top: -36px;
+    width: 36px;
+    height: 36px;
+    overflow: hidden;
+}
+
+.mb-car__pet-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.mb-queue__button {
+    padding: 0 4px 0 4px;
+    border-width: 1px;
+    border-color: rgba(255, 209, 99, 0.5);
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+}
+
+.mb-queue__button:hover {
+    background-color: rgba(255, 209, 99, 0.2);
+}
+
+.mb-chips {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.mb-chip {
+    align-items: center;
+    margin: 0 4px 4px 4px;
+    padding: 3px 4px 9px 4px;
+    opacity: 0.5;
+    transition-property: opacity;
+    transition-duration: 0.18s;
+}
+
+.mb-chip:hover {
+    opacity: 0.85;
+}
+
+.mb-chip--more {
+    opacity: 0.35;
+}
+
+.mb-chip--wired,
+.mb-chip--stale {
+    opacity: 1;
+}
+
+.mb-chip__text {
+    margin: 0;
+    padding: 0;
+    font-size: 12px;
+    color: rgb(146, 238, 166);
+    text-shadow: 0 0 5px rgba(2, 6, 4, 0.95);
+}
+
+.mb-chip__mark {
+    display: none;
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 14px;
+    height: 2px;
+    margin-left: -7px;
+    background-color: rgb(0, 255, 65);
+}
+
+.mb-chip--wired .mb-chip__mark {
+    display: flex;
+}
+
+.mb-chip--stale .mb-chip__mark {
+    display: flex;
+    background-color: rgb(255, 193, 64);
+}

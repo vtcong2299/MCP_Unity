@@ -1,0 +1,25 @@
+{
+  "name": "com.feeder.mcp",
+  "displayName": "Matrix Bridge",
+  "version": "2.0.0",
+  "unity": "2022.3",
+  "description": "Matrix Bridge for Unity: a local MCP bridge with a status window and a bundled local server.",
+  "documentationUrl": "https://github.com/DigitalGhost2362/TheMatrix#readme",
+  "changelogUrl": "https://github.com/DigitalGhost2362/TheMatrix/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/DigitalGhost2362/TheMatrix/blob/main/LICENSE.md",
+  "keywords": [
+    "unity",
+    "mcp",
+    "ai",
+    "editor"
+  ],
+  "dependencies": {
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.test-framework": "1.1.33"
+  },
+  "author": {
+    "name": "Feeder",
+    "email": "bingo6xxx@gmail.com",
+    "url": "https://github.com/DigitalGhost2362"
+  }
+}

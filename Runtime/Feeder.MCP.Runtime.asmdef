@@ -1,0 +1,24 @@
+{
+    "name": "Feeder.MCP.Runtime",
+    "rootNamespace": "Feeder.MCP",
+    "references": [
+        "Feeder.Reflect",
+        "Feeder.ToolHost.Common",
+        "Feeder.ToolHost",
+        "Feeder.Json",
+        "Feeder.Logging",
+        "Feeder.Rx",
+        "Feeder.Fmp"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
