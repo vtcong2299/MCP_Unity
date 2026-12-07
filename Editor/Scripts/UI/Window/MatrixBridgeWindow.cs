@@ -5,7 +5,7 @@ using System.Linq;
 using Feeder.ToolHost;
 using Feeder.ToolHost.Common.Model;
 using Feeder.MCP.Editor.Activity;
-using Feeder.MCP.Editor.Persistence;
+using Feeder.MCP.Editor.Matrix;
 using Feeder.MCP.Editor.Utils;
 using Feeder.MCP.Runtime.Utils;
 using Feeder.Fmp;
@@ -15,37 +15,33 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
 using AgentConfig = Feeder.ToolHost.AgentConfig;
+using AuthOption = Feeder.ToolHost.Common.Consts.MCP.Server.AuthOption;
 using LogLevel = Feeder.MCP.Runtime.Utils.LogLevel;
 
 namespace Feeder.MCP.Editor.UI
 {
+    // vtc: bố cục Unity MCP - trạng thái và thông tin bên trái, agent đang chạy bên phải, hàng cấu hình agent dưới cùng
     public class MatrixBridgeWindow : McpWindowBase
     {
+        private const string Title = "Unity MCP";
         private static readonly string[] _windowUxmlPaths = EditorAssetLoader.GetEditorAssetPaths("Editor/UI/uxml/MatrixBridge.uxml");
         private static readonly string[] _chipUxmlPaths = EditorAssetLoader.GetEditorAssetPaths("Editor/UI/uxml/BridgeChip.uxml");
         private static readonly string[] _windowUssPaths = EditorAssetLoader.GetEditorAssetPaths("Editor/UI/uss/MatrixBridge.uss");
-        private static PlayerPrefsBool _rainBackground = new("Feeder_MatrixSpace_RainBackground", true);
         private static readonly string[] _phaseClasses =
         {
             "mb-state--offline", "mb-state--linking", "mb-state--online", "mb-state--working", "mb-state--playtest", "mb-state--fault",
-        };
-        private static readonly string[] _lockClasses =
-        {
-            "mb-lock--agent", "mb-lock--outside", "mb-lock--over", "mb-lock--blocking",
         };
         private static readonly LogLevel[] _menuLogLevels =
         {
             LogLevel.Trace, LogLevel.Debug, LogLevel.Info, LogLevel.Warning, LogLevel.Error,
         };
+        private static readonly TimeSpan LockCap = TimeSpan.FromMinutes(15);
 
-        private const long RainIntervalMs = 50;
-        private const float EnergyEase = 6f;
-        private const float RainCenterClear = 0.93f;
         private const int MinPort = 1024;
         private const int MaxPort = 65535;
         private const int MaxNoteLength = 72;
 
-        protected override string WindowTitle => "Matrix Bridge";
+        protected override string WindowTitle => Title;
         protected override string[] WindowUxmlPaths => _windowUxmlPaths;
         protected override string[] WindowUssPaths => _windowUssPaths;
 
@@ -53,26 +49,19 @@ namespace Feeder.MCP.Editor.UI
         private readonly CompositeDisposable _titleSubscription = new();
         private IDisposable? _clientsSubscription;
         private readonly List<VisualElement> _chipViews = new();
-        private readonly List<string> _clientNames = new();
+        private readonly List<McpClientData> _clients = new();
 
+        private VisualElement? _status;
         private Label? _state;
-        private Label? _address;
         private Label? _note;
+        private VisualElement? _toggle;
         private Label? _menu;
-        private Label? _lock;
-        private VisualElement? _queue;
-        private IVisualElementScheduledItem? _lockTick;
-        private VisualElement? _core;
+        private ScrollView? _info;
+        private ScrollView? _agents;
         private VisualElement? _chips;
         private TextField? _portField;
-
-        private MatrixRainRenderer? _rain;
-        private IMGUIContainer? _rainView;
-        private IVisualElementScheduledItem? _rainTick;
+        private IVisualElementScheduledItem? _lockTick;
         private IVisualElementScheduledItem? _workingExpiry;
-        private double _lastEnergyStep;
-        private float _energy = 0.08f;
-        private float _energyTarget = 0.08f;
 
         private BridgePhase _phase = BridgePhase.Offline;
         private bool _previewActive;
@@ -81,16 +70,17 @@ namespace Feeder.MCP.Editor.UI
         private string? _previewFault;
         private bool _dormant;
         private bool _titleDim;
+        private string? _version;
 
         public static MatrixBridgeWindow ShowWindow()
         {
             MatrixActivation.RequestWindow();
             var isNew = !HasOpenInstances<MatrixBridgeWindow>();
-            var window = GetWindow<MatrixBridgeWindow>("Matrix Bridge");
+            var window = GetWindow<MatrixBridgeWindow>(Title);
             window.SetupWindowWithIcon(dim: window._titleDim);
-            window.minSize = new Vector2(380, 300);
+            window.minSize = new Vector2(300, 170);
             if (isNew)
-                window.position = new Rect(window.position.x, window.position.y, 460, 340);
+                window.position = new Rect(window.position.x, window.position.y, 360, 230);
             window.Focus();
             return window;
         }
@@ -139,18 +129,9 @@ namespace Feeder.MCP.Editor.UI
         {
             _titleSubscription.Clear();
             Unbind();
-            if (_rain != null)
-            {
-                _rain.Dispose();
-                _rain = null;
-            }
         }
 
         private void OnFocus() => RefreshChips();
-
-        private void OnBecameVisible() => _rainTick?.Resume();
-
-        private void OnBecameInvisible() => _rainTick?.Pause();
 
         public override void CreateGUI()
         {
@@ -162,42 +143,30 @@ namespace Feeder.MCP.Editor.UI
 
         protected override void OnGUICreated(VisualElement root)
         {
-            var bridgeRoot = root.Q<VisualElement>("mb-root");
-            _core = root.Q<VisualElement>("mb-core");
+            _status = root.Q<VisualElement>("mb-status");
             _state = root.Q<Label>("mb-state");
-            _address = root.Q<Label>("mb-address");
             _note = root.Q<Label>("mb-note");
+            _toggle = root.Q<VisualElement>("mb-toggle");
             _menu = root.Q<Label>("mb-menu");
-            _lock = root.Q<Label>("mb-lock");
-            _queue = root.Q<VisualElement>("mb-queue");
+            _info = root.Q<ScrollView>("mb-info");
+            _agents = root.Q<ScrollView>("mb-agents");
             _chips = root.Q<VisualElement>("mb-chips");
 
-            if (bridgeRoot == null || _state == null || _address == null || _chips == null)
+            if (_status == null || _state == null || _toggle == null || _info == null || _agents == null || _chips == null)
             {
-                Logger.LogError("{method} MatrixBridge.uxml is missing mb-root, mb-state, mb-address or mb-chips.", nameof(OnGUICreated));
+                Logger.LogError("{method} MatrixBridge.uxml is missing mb-status, mb-state, mb-toggle, mb-info, mb-agents or mb-chips.", nameof(OnGUICreated));
                 return;
             }
 
-            if (_rainBackground.Value)
-                SetupRain(bridgeRoot);
-
-            _state.UnregisterCallback<ClickEvent>(OnStateClicked);
-            _state.RegisterCallback<ClickEvent>(OnStateClicked);
-            _address.UnregisterCallback<ClickEvent>(OnAddressClicked);
-            _address.RegisterCallback<ClickEvent>(OnAddressClicked);
+            _toggle.UnregisterCallback<ClickEvent>(OnToggleClicked);
+            _toggle.RegisterCallback<ClickEvent>(OnToggleClicked);
             if (_menu != null)
             {
                 _menu.UnregisterCallback<ClickEvent>(OnMenuClicked);
                 _menu.RegisterCallback<ClickEvent>(OnMenuClicked);
             }
-            if (_lock != null)
-            {
-                _lock.UnregisterCallback<ClickEvent>(OnLockClicked);
-                _lock.RegisterCallback<ClickEvent>(OnLockClicked);
-            }
 
             BuildChips();
-            BridgeFont.Apply(bridgeRoot);
             Bind();
             Refresh();
         }
@@ -239,15 +208,10 @@ namespace Feeder.MCP.Editor.UI
             _subscriptions.Clear();
             _clientsSubscription?.Dispose();
             _clientsSubscription = null;
-            _rainTick?.Pause();
-            _rainTick = null;
             _workingExpiry?.Pause();
             _workingExpiry = null;
             _lockTick?.Pause();
             _lockTick = null;
-            _lock = null;
-            _queue = null;
-            _rainView = null;
             _chipViews.Clear();
             _portField = null;
         }
@@ -264,44 +228,7 @@ namespace Feeder.MCP.Editor.UI
 
         private void OnAgentActivity(Unit _) => Refresh();
 
-        private void OnLockState(Matrix.EditorLockState? state) => RefreshLock();
-
-        private void RefreshLock()
-        {
-            if (_lock == null)
-                return;
-
-            var state = _previewActive ? null : BridgeLock.State.CurrentValue;
-            var trackShown = _queue != null && BridgeLock.ShowQueue(_queue, state);
-            _lock.EnableInClassList("mb-lock--visible", state != null && !trackShown);
-            foreach (var lockClass in _lockClasses)
-                _lock.EnableInClassList(lockClass, false);
-            if (state == null)
-            {
-                _lockTick?.Pause();
-                return;
-            }
-
-            _lock.text = state.Held ? "LOCK  " + BridgeLock.Line(state) : BridgeLock.Line(state);
-            _lock.tooltip = BridgeLock.Tooltip(state);
-            if (state.Held)
-                _lock.EnableInClassList(BridgeLock.IsPastCap(state) ? "mb-lock--over" : "mb-lock--" + state.Kind, true);
-            _lock.EnableInClassList("mb-lock--blocking", BridgeLock.IsBlocking(state));
-
-            // the ages in the line, the tooltip and the queue move every second while someone holds the editor or waits for it
-            if (!state.Held && state.Waiting.Length == 0)
-                _lockTick?.Pause();
-            else if (_lockTick == null)
-                _lockTick = _lock.schedule.Execute(RefreshLock).Every(1000);
-            else
-                _lockTick.Resume();
-        }
-
-        private void OnLockClicked(ClickEvent evt)
-        {
-            if (_lock != null)
-                BridgeLock.ShowMenu(_lock.worldBound);
-        }
+        private void OnLockState(EditorLockState? state) => RefreshDetails();
 
         private void OnPlugin(IToolHost plugin)
         {
@@ -314,12 +241,8 @@ namespace Feeder.MCP.Editor.UI
 
         private void OnClients(IEnumerable<McpClientData> clients)
         {
-            _clientNames.Clear();
-            foreach (var client in clients.Where(c => c.IsConnected))
-            {
-                var name = string.IsNullOrEmpty(client.ClientTitle) ? client.ClientName : client.ClientTitle;
-                _clientNames.Add($"{name} {client.ClientVersion}".Trim());
-            }
+            _clients.Clear();
+            _clients.AddRange(clients.Where(c => c.IsConnected));
             Refresh();
         }
 
@@ -336,50 +259,58 @@ namespace Feeder.MCP.Editor.UI
                 AgentActivity.IsWorking);
         }
 
+        #region Status
+
         private void Refresh()
         {
-            if (_state == null || _address == null)
+            if (_status == null || _state == null)
                 return;
 
             var phase = _previewActive ? _previewPhase : ResolvePhase();
-            var clients = _previewActive ? _previewClients : _clientNames.Count;
             var fault = _previewActive ? _previewFault : CurrentFault;
             _phase = phase;
 
-            _state.text = BridgeStatus.Word(phase);
+            _state.text = Word(phase);
             var phaseClass = _phaseClasses[(int)phase];
             foreach (var stateClass in _phaseClasses)
-                _state.EnableInClassList(stateClass, stateClass == phaseClass);
-
-            var host = MatrixPluginEditor.Host.Replace("https://", string.Empty).Replace("http://", string.Empty).TrimEnd('/');
-            var count = clients == 0 ? "no agents" : clients == 1 ? "1 agent" : $"{clients} agents";
-            _address.text = $"{host}  -  {count}";
-            _address.tooltip = _clientNames.Count > 0 && !_previewActive
-                ? "Connected agents:\n" + string.Join("\n", _clientNames)
-                : "No agent is connected to the bridge.";
+                _status.EnableInClassList(stateClass, stateClass == phaseClass);
+            _toggle?.EnableInClassList("mb-toggle--on", phase != BridgePhase.Offline);
+            if (_toggle != null)
+                _toggle.tooltip = phase switch
+                {
+                    BridgePhase.Offline => "Bật kết nối MCP",
+                    BridgePhase.Fault => "Thử chạy lại server",
+                    _ => "Tắt kết nối MCP",
+                };
 
             if (_note != null)
-            {
                 _note.text = NoteFor(phase, fault);
-                _note.EnableInClassList("mb-note--visible", _note.text.Length > 0);
-            }
 
             if (phase == BridgePhase.Working && !_previewActive)
                 ScheduleWorkingExpiry();
 
-            RefreshLock();
-
-            _energyTarget = BridgeStatus.RainEnergy(phase);
-            _rainTick?.Resume();
+            RefreshDetails();
         }
+
+        private static string Word(BridgePhase phase) => phase switch
+        {
+            BridgePhase.Offline => "OFFLINE",
+            BridgePhase.Linking => "ĐANG NỐI",
+            BridgePhase.Online => "ONLINE",
+            BridgePhase.Working => "ĐANG CHẠY",
+            BridgePhase.PlayTesting => "PLAYTEST",
+            BridgePhase.Fault => "LỖI",
+            _ => throw new ArgumentOutOfRangeException(nameof(phase), phase, null),
+        };
 
         private string NoteFor(BridgePhase phase, string? fault) => phase switch
         {
             BridgePhase.Fault => FirstLine(fault),
-            BridgePhase.Working => FirstLine("> " + (_previewActive ? "preview" :AgentActivity.LastWriteTool)),
-            BridgePhase.PlayTesting => "agent is play testing the game",
+            BridgePhase.Working => FirstLine("> " + (_previewActive ? "preview" : AgentActivity.LastWriteTool)),
+            BridgePhase.PlayTesting => "agent đang chơi thử game",
             BridgePhase.Linking => _previewActive ? string.Empty : FirstLine(LinkingNote()),
-            _ => _previewActive ? string.Empty : FirstLine(McpServerManager.PortMoveNote.CurrentValue),
+            BridgePhase.Offline => "bật để agent điều khiển Editor",
+            _ => _previewActive ? string.Empty : FirstLine(McpServerManager.PortMoveNote.CurrentValue ?? "chờ lệnh"),
         };
 
         private static string? CurrentFault
@@ -392,9 +323,9 @@ namespace Feeder.MCP.Editor.UI
                 return pending!;
             return McpServerManager.ServerStatus.CurrentValue switch
             {
-                McpServerStatus.Installing => "installing server",
-                McpServerStatus.Starting => "starting server",
-                _ => $"waiting for server on :{MatrixPluginEditor.Port}",
+                McpServerStatus.Installing => "đang cài server",
+                McpServerStatus.Starting => "đang khởi động server",
+                _ => $"chờ server ở cổng {MatrixPluginEditor.Port}",
             };
         }
 
@@ -416,7 +347,7 @@ namespace Feeder.MCP.Editor.UI
             return line.Length > MaxNoteLength ? line.Substring(0, MaxNoteLength) + "..." : line;
         }
 
-        private void OnStateClicked(ClickEvent evt)
+        private void OnToggleClicked(ClickEvent evt)
         {
             switch (_phase)
             {
@@ -450,6 +381,225 @@ namespace Feeder.MCP.Editor.UI
                 Debug.LogException(ex);
             }
         }
+
+        #endregion
+
+        #region Details
+
+        private void RefreshDetails()
+        {
+            var state = _previewActive ? null : BridgeLock.State.CurrentValue;
+            RefreshInfo(state);
+            RefreshAgents(state);
+
+            // ages in the info and agent rows move every second while someone holds the editor or waits for it
+            var ticking = state != null && (state.Held || state.Waiting.Length > 0);
+            if (!ticking)
+                _lockTick?.Pause();
+            else if (_lockTick == null && _status != null)
+                _lockTick = _status.schedule.Execute(RefreshDetails).Every(1000);
+            else
+                _lockTick?.Resume();
+        }
+
+        private void RefreshInfo(EditorLockState? state)
+        {
+            // rebuilding would drop the port field and its focus
+            if (_info == null || _portField != null)
+                return;
+            _info.Clear();
+
+            var host = MatrixPluginEditor.Host.Replace("https://", string.Empty).Replace("http://", string.Empty).TrimEnd('/');
+            var fault = _previewActive ? _previewFault : CurrentFault;
+            var server = AddLine("Server", host, _phase == BridgePhase.Fault ? "err" : null);
+            if (_phase == BridgePhase.Offline)
+                AddLink(server, "đổi cổng", BeginPortEdit);
+            else if (_phase == BridgePhase.Fault)
+                AddLink(server, "cài lại", ReinstallServer);
+            else
+                AddLink(server, "copy", CopyEndpointNotify);
+
+            if (_phase == BridgePhase.Fault)
+            {
+                AddLine("Lỗi", FirstLine(fault), "err");
+                var log = AddLine("Log", "log server", "dim");
+                AddLink(log, "mở", MenuItems.OpenServerLogs);
+            }
+
+            if (_phase != BridgePhase.Offline && _phase != BridgePhase.Fault)
+            {
+                if (state == null || !state.Held)
+                {
+                    AddLine("Editor", "rảnh", "ok");
+                }
+                else
+                {
+                    var line = AddLine("Editor", $"{Format(Age(state.AcquiredUnixMs))} · {Owner(state.Owner)}", "busy");
+                    line.tooltip = BridgeLock.Tooltip(state);
+                    AddLink(line, "giải phóng", () => BridgeLock.ShowMenu(line.worldBound));
+                }
+                if (state != null && state.Waiting.Length > 0)
+                {
+                    var queue = AddLine("Chờ", $"{state.Waiting.Length} agent", null);
+                    AddLink(queue, "hàng chờ", () => BridgeLock.ShowMenu(queue.worldBound));
+                }
+            }
+
+            AddLine("Token", MatrixPluginEditor.AuthOption == AuthOption.required ? "bắt buộc" : "tắt",
+                MatrixPluginEditor.AuthOption == AuthOption.required ? "ok" : "err");
+
+            var tools = AddLine("Tool", ToolCount(), null);
+            AddLink(tools, "skills", MenuItems.ShowSkills);
+
+            _version ??= UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(MatrixBridgeWindow).Assembly)?.version ?? "?";
+            AddLine("Bản", "v" + _version, "dim");
+        }
+
+        private VisualElement AddLine(string key, string value, string? tone)
+        {
+            var line = new VisualElement();
+            line.AddToClassList("mb-line");
+            var keyLabel = new Label(key);
+            keyLabel.AddToClassList("mb-line__key");
+            var valueLabel = new Label(value) { name = "mb-line-value" };
+            valueLabel.AddToClassList("mb-line__value");
+            if (tone != null)
+                valueLabel.AddToClassList("mb-line__value--" + tone);
+            line.Add(keyLabel);
+            line.Add(valueLabel);
+            _info?.Add(line);
+            return line;
+        }
+
+        private static void AddLink(VisualElement line, string text, Action onClick)
+        {
+            var link = new Label(text);
+            link.AddToClassList("mb-link");
+            link.RegisterCallback<ClickEvent>(_ => onClick());
+            line.Add(link);
+        }
+
+        private static string ToolCount()
+        {
+            try
+            {
+                var manager = MatrixPluginEditor.Instance.Tools;
+                var all = manager?.GetAllTools();
+                if (manager == null || all == null)
+                    return "-";
+                var list = all.Where(tool => tool?.Name != null).ToList();
+                return $"{list.Count(tool => manager.IsToolEnabled(tool.Name))}/{list.Count} bật";
+            }
+            catch (Exception)
+            {
+                return "-";
+            }
+        }
+
+        private void RefreshAgents(EditorLockState? state)
+        {
+            if (_agents == null)
+                return;
+            _agents.Clear();
+
+            var rows = 0;
+            var claimed = new List<string>();
+            if (state != null && state.Held)
+            {
+                var over = Age(state.AcquiredUnixMs) > LockCap;
+                AddAgent(Owner(state.Owner), "giữ Editor" + (state.Task.Length > 0 ? " · " + state.Task : string.Empty), null,
+                    over ? "mb-agent--holder mb-agent--over" : "mb-agent--holder", BridgeLock.Tooltip(state));
+                claimed.Add(state.SessionId);
+                claimed.Add(state.ClientName);
+                rows++;
+            }
+            if (state != null)
+            {
+                foreach (var waiter in state.Waiting)
+                {
+                    var task = waiter.Task.Length > 0 ? "chờ: " + waiter.Task : "đang chờ";
+                    AddAgent(Owner(waiter.Owner), Format(Age(waiter.WaitingSinceUnixMs)) + " " + task, null, "mb-agent--waiter", null);
+                    claimed.Add(waiter.SessionId);
+                    claimed.Add(waiter.ClientName);
+                    rows++;
+                }
+            }
+
+            var others = _previewActive ? Enumerable.Repeat<McpClientData?>(null, _previewClients) : _clients.Select(c => (McpClientData?)c);
+            foreach (var client in others)
+            {
+                if (client != null && Claim(claimed, client))
+                    continue;
+                var name = client == null ? "agent" : string.IsNullOrEmpty(client.ClientTitle) ? client.ClientName ?? "agent" : client.ClientTitle!;
+                AddAgent(name, "đã kết nối", null, null, client?.ClientVersion);
+                rows++;
+            }
+
+            if (rows == 0)
+            {
+                var empty = new Label(_phase == BridgePhase.Offline ? "MCP đang tắt" : "Chưa có agent");
+                empty.AddToClassList("mb-agents-empty");
+                _agents.Add(empty);
+            }
+        }
+
+        // a lock entry and a connected client are the same agent when the session or the client name matches
+        private static bool Claim(List<string> claimed, McpClientData client)
+        {
+            var index = claimed.FindIndex(key => key.Length > 0 &&
+                (key == client.SessionId || string.Equals(key, client.ClientName, StringComparison.OrdinalIgnoreCase)));
+            if (index < 0)
+                return false;
+            claimed[index] = string.Empty;
+            return true;
+        }
+
+        private void AddAgent(string name, string task, string? tag, string? classes, string? tooltip)
+        {
+            var row = new VisualElement();
+            row.AddToClassList("mb-agent");
+            if (classes != null)
+                foreach (var cls in classes.Split(' '))
+                    row.AddToClassList(cls);
+            if (!string.IsNullOrEmpty(tooltip))
+                row.tooltip = tooltip;
+
+            var head = new VisualElement();
+            head.AddToClassList("mb-agent__head");
+            var dot = new VisualElement();
+            dot.AddToClassList("mb-agent__dot");
+            var nameLabel = new Label(name);
+            nameLabel.AddToClassList("mb-agent__name");
+            head.Add(dot);
+            head.Add(nameLabel);
+            if (tag != null)
+            {
+                var tagLabel = new Label(tag);
+                tagLabel.AddToClassList("mb-agent__tag");
+                head.Add(tagLabel);
+            }
+
+            var taskLabel = new Label(task);
+            taskLabel.AddToClassList("mb-agent__task");
+            row.Add(head);
+            row.Add(taskLabel);
+            _agents?.Add(row);
+        }
+
+        private static string Owner(string owner) => owner.Length > 0 ? owner : "agent";
+
+        private static TimeSpan Age(long unixMs)
+        {
+            var age = DateTimeOffset.UtcNow - DateTimeOffset.FromUnixTimeMilliseconds(unixMs);
+            return age < TimeSpan.Zero ? TimeSpan.Zero : age;
+        }
+
+        private static string Format(TimeSpan span)
+            => span.TotalHours >= 1 ? $"{(int)span.TotalHours}:{span.Minutes:00}:{span.Seconds:00}" : $"{span.Minutes}:{span.Seconds:00}";
+
+        #endregion
+
+        #region Agent chips
 
         private void BuildChips()
         {
@@ -550,7 +700,7 @@ namespace Feeder.MCP.Editor.UI
             if (evt.currentTarget is not VisualElement chip || chip.userData is not AgentConfig.AiAgentConfigurator agent)
                 return;
             var menu = new GenericMenu();
-            AddCopyConfigItem(menu, "Copy config JSON", agent);
+            AddCopyConfigItem(menu, "Copy cấu hình JSON", agent);
             menu.DropDown(chip.worldBound);
         }
 
@@ -574,11 +724,11 @@ namespace Feeder.MCP.Editor.UI
                 var text = BridgeAgents.GetConfigText(configurator);
                 if (string.IsNullOrEmpty(text))
                 {
-                    ShowNotification(new GUIContent($"{configurator.AgentName} has no MCP config file (it uses skills only)"));
+                    ShowNotification(new GUIContent($"{configurator.AgentName} không có file cấu hình MCP (chỉ dùng skill)"));
                     return;
                 }
                 GUIUtility.systemCopyBuffer = text;
-                ShowNotification(new GUIContent($"{configurator.AgentName} config copied"));
+                ShowNotification(new GUIContent($"Đã copy cấu hình {configurator.AgentName}"));
             }
             catch (Exception ex)
             {
@@ -607,9 +757,13 @@ namespace Feeder.MCP.Editor.UI
             }
             menu.AddSeparator(string.Empty);
             foreach (var agent in BridgeAgents.Overflow())
-                AddCopyConfigItem(menu, "Copy config JSON/" + agent.AgentName, agent);
+                AddCopyConfigItem(menu, "Copy cấu hình JSON/" + agent.AgentName, agent);
             menu.DropDown(chip.worldBound);
         }
+
+        #endregion
+
+        #region Menu
 
         private void OnMenuClicked(ClickEvent evt)
         {
@@ -617,23 +771,29 @@ namespace Feeder.MCP.Editor.UI
                 return;
 
             var menu = new GenericMenu();
-            menu.AddItem(new GUIContent("Copy endpoint"), false, CopyEndpoint);
+            menu.AddItem(new GUIContent("Copy địa chỉ"), false, CopyEndpointNotify);
             if (_phase == BridgePhase.Offline)
-                menu.AddItem(new GUIContent("Change port"), false, BeginPortEdit);
+                menu.AddItem(new GUIContent("Đổi cổng"), false, BeginPortEdit);
             else
-                menu.AddDisabledItem(new GUIContent("Change port"));
+                menu.AddDisabledItem(new GUIContent("Đổi cổng (tắt MCP trước)"));
             foreach (var level in _menuLogLevels)
-                menu.AddItem(new GUIContent("Logging/" + level), MatrixPluginEditor.LogLevel == level, SetLogLevel, level);
-            menu.AddItem(new GUIContent("Skills"), false, MenuItems.ShowSkills);
-            menu.AddItem(new GUIContent("Rain"), _rainBackground.Value, ToggleRain);
+                menu.AddItem(new GUIContent("Mức log/" + level), MatrixPluginEditor.LogLevel == level, SetLogLevel, level);
             menu.AddSeparator(string.Empty);
-            menu.AddItem(new GUIContent("Open logs"), false, MenuItems.OpenServerLogs);
-            menu.AddItem(new GUIContent("Open config file"), false, RevealConfigFile);
-            menu.AddItem(new GUIContent("Reinstall server"), false, ReinstallServer);
+            menu.AddItem(new GUIContent("Skills"), false, MenuItems.ShowSkills);
+            menu.AddItem(new GUIContent("Mở thư mục log"), false, MenuItems.OpenServerLogs);
+            menu.AddItem(new GUIContent("Mở file cấu hình"), false, RevealConfigFile);
+            menu.AddItem(new GUIContent("Cài lại server"), false, ReinstallServer);
+            menu.AddSeparator(string.Empty);
+            menu.AddItem(new GUIContent("Kiểm tra cập nhật"), false, () => EditorApplication.ExecuteMenuItem(MenuItems.Root + "Update Check/Check Now"));
+            menu.AddItem(new GUIContent("Hướng dẫn"), false, () => EditorApplication.ExecuteMenuItem(MenuItems.Root + "Getting Started"));
             menu.DropDown(_menu.worldBound);
         }
 
-        private static void CopyEndpoint() => GUIUtility.systemCopyBuffer = McpServerManager.GetMcpEndpointUrl(MatrixPluginEditor.Host);
+        private void CopyEndpointNotify()
+        {
+            GUIUtility.systemCopyBuffer = McpServerManager.GetMcpEndpointUrl(MatrixPluginEditor.Host);
+            ShowNotification(new GUIContent("Đã copy địa chỉ"));
+        }
 
         private static void SetLogLevel(object level)
         {
@@ -643,34 +803,28 @@ namespace Feeder.MCP.Editor.UI
             MatrixPluginEditor.Instance.Save();
         }
 
-        private void ToggleRain()
-        {
-            _rainBackground.Value = !_rainBackground.Value;
-            CreateGUI();
-        }
-
         private static void RevealConfigFile() => EditorUtility.RevealInFinder(MatrixPluginEditor.AssetsFileAbsolutePath);
 
         private static void ReinstallServer() => _ = McpServerManager.InstallServerBinaryIfNeeded(force: true);
 
-        private void OnAddressClicked(ClickEvent evt)
-        {
-            if (evt.clickCount == 2)
-                BeginPortEdit();
-        }
+        #endregion
+
+        #region Port
 
         private void BeginPortEdit()
         {
-            if (_phase != BridgePhase.Offline || _address == null || _core == null || _portField != null)
+            if (_phase != BridgePhase.Offline || _info == null || _portField != null)
+                return;
+            var value = _info.Q<Label>("mb-line-value");
+            if (value?.parent == null)
                 return;
 
             var field = new TextField { value = MatrixPluginEditor.Port.ToString() };
             field.AddToClassList("mb-port");
-            BridgeFont.Apply(field);
             field.RegisterCallback<KeyDownEvent>(OnPortKey);
             field.RegisterCallback<FocusOutEvent>(OnPortFocusOut);
-            _core.Insert(_core.IndexOf(_address), field);
-            _address.style.display = DisplayStyle.None;
+            value.parent.Insert(value.parent.IndexOf(value), field);
+            value.style.display = DisplayStyle.None;
             _portField = field;
             field.Focus();
             field.SelectAll();
@@ -725,47 +879,9 @@ namespace Feeder.MCP.Editor.UI
             field.UnregisterCallback<KeyDownEvent>(OnPortKey);
             field.UnregisterCallback<FocusOutEvent>(OnPortFocusOut);
             field.RemoveFromHierarchy();
-            if (_address != null)
-                _address.style.display = DisplayStyle.Flex;
+            RefreshDetails();
         }
 
-        private void SetupRain(VisualElement bridgeRoot)
-        {
-            _rain ??= new MatrixRainRenderer { Energy = _energy, CenterClear = RainCenterClear };
-
-            var container = new IMGUIContainer(PaintRain)
-            {
-                name = "mb-rain",
-                pickingMode = PickingMode.Ignore,
-            };
-            container.AddToClassList("mb-rain");
-            bridgeRoot.Insert(0, container);
-            _rainView = container;
-
-            _lastEnergyStep = EditorApplication.timeSinceStartup;
-            _rainTick = container.schedule.Execute(TickRain).Every(RainIntervalMs);
-        }
-
-        private void TickRain(TimerState timer)
-        {
-            if (_rain == null || _rainView == null)
-                return;
-
-            var now = EditorApplication.timeSinceStartup;
-            var dt = Mathf.Clamp((float)(now - _lastEnergyStep), 0f, 0.25f);
-            _lastEnergyStep = now;
-            _energy += (_energyTarget - _energy) * (1f - Mathf.Exp(-EnergyEase * dt));
-            _rain.Energy = _energy;
-            _rainView.MarkDirtyRepaint();
-
-            if (Mathf.Abs(_energy - _energyTarget) < 0.004f && _energyTarget < 0.1f)
-                _rainTick?.Pause();
-        }
-
-        private void PaintRain()
-        {
-            if (_rain != null && _rainView != null)
-                _rain.Paint(_rainView.contentRect);
-        }
+        #endregion
     }
 }

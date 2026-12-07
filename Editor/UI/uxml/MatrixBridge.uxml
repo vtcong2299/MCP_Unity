@@ -1,13 +1,26 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <ui:VisualElement name="mb-root" class="mb-root">
-        <ui:Label name="mb-menu" class="mb-menu" text="..." tooltip="Menu" />
-        <ui:VisualElement name="mb-core" class="mb-core" picking-mode="Ignore">
-            <ui:Label name="mb-kicker" class="mb-kicker" text="MATRIX BRIDGE" picking-mode="Ignore" />
-            <ui:Label name="mb-state" class="mb-state mb-state--offline" text="OFFLINE" tooltip="Link or unlink the bridge" />
-            <ui:Label name="mb-address" class="mb-address" text="" />
-            <ui:Label name="mb-note" class="mb-note" text="" picking-mode="Ignore" />
-            <ui:Label name="mb-lock" class="mb-lock" text="" />
-            <ui:VisualElement name="mb-queue" class="mb-queue" />
+        <ui:VisualElement name="mb-main" class="mb-main">
+            <ui:VisualElement name="mb-left" class="mb-left">
+                <ui:VisualElement name="mb-status" class="mb-status mb-state--offline">
+                    <ui:VisualElement name="mb-dot" class="mb-dot" picking-mode="Ignore" />
+                    <ui:VisualElement class="mb-status__text" picking-mode="Ignore">
+                        <ui:Label name="mb-state" class="mb-state" text="OFFLINE" picking-mode="Ignore" />
+                        <ui:Label name="mb-note" class="mb-note" text="" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="mb-toggle" class="mb-toggle" tooltip="Bật hoặc tắt kết nối MCP">
+                        <ui:VisualElement class="mb-toggle__knob" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:ScrollView name="mb-info" class="mb-info" vertical-scroller-visibility="Hidden" horizontal-scroller-visibility="Hidden" />
+            </ui:VisualElement>
+            <ui:VisualElement name="mb-right" class="mb-right">
+                <ui:VisualElement class="mb-right__head">
+                    <ui:Label class="mb-caption" text="AGENT ĐANG CHẠY" picking-mode="Ignore" />
+                    <ui:Label name="mb-menu" class="mb-menu" text="•••" tooltip="Menu" />
+                </ui:VisualElement>
+                <ui:ScrollView name="mb-agents" class="mb-agents" horizontal-scroller-visibility="Hidden" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="mb-chips" class="mb-chips" />
     </ui:VisualElement>

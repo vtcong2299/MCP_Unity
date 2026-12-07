@@ -2,6 +2,15 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.1.0] - 2026-12-07
+
+### Changed
+- Cửa sổ Bridge thiết kế lại cho ô dock nhỏ: trạng thái và công tắc bật/tắt góc trên trái, nút menu góc trên phải, agent đang chạy (ai giữ Editor, ai đang chờ) ở cột phải, thông tin server, khoá Editor, token, số tool, phiên bản ở cột trái, hàng cấu hình agent dưới cùng. Màu nền nâu đen, điểm nhấn cam/vàng, nhãn tiếng Việt.
+- Tên hiển thị "Matrix Bridge" đổi thành "Unity MCP" ở tab cửa sổ, nút overlay trên Scene view và Getting Started.
+
+### Removed
+- Hiệu ứng mưa chữ (Rain) và mục bật/tắt Rain trong cửa sổ Bridge.
+
 ## [VTC 2.0.0] - 2026-12-07
 
 ### Removed

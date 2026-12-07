@@ -14,9 +14,9 @@ namespace Feeder.MCP.Editor.UI
 
         public OpenWindowButton()
         {
-            text = "Matrix Bridge";
+            text = "Unity MCP";
             icon = EditorAssetLoader.LoadAssetAtPath<Texture2D>(EditorAssetLoader.PackageLogoIcon);
-            tooltip = "Open Matrix Bridge";
+            tooltip = "Mở Unity MCP";
             clicked += MatrixBridgeWindow.ShowWindowVoid;
             RegisterCallback<DetachFromPanelEvent>(OnDetachFromPanel);
         }

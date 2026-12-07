@@ -104,7 +104,7 @@ namespace Feeder.MCP.Editor.UI
             header.Add(logo);
 
             var titles = Element("gs-header__titles");
-            titles.Add(Text("Matrix Bridge", "gs-header__title"));
+            titles.Add(Text("Unity MCP", "gs-header__title"));
             titles.Add(Text("Getting Started  -  turn the bridge on, then learn it from the docs", "gs-header__sub"));
             header.Add(titles);
 

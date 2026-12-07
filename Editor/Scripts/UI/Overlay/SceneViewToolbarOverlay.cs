@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace Feeder.MCP.Editor.UI
 {
-    [Overlay(typeof(SceneView), id: Id, displayName: "Matrix Bridge",
+    [Overlay(typeof(SceneView), id: Id, displayName: "Unity MCP",
         defaultDisplay = false,
         defaultDockZone = DockZone.TopToolbar,
         defaultDockPosition = DockPosition.Top,
