@@ -106,19 +106,22 @@ between machines that clone the project to different paths. The file is rewritte
 port on editor load. Do not commit it: run **Tools > Unity MCP > Getting Started** once per machine to
 gitignore it.
 
-## Matrix Bridge window
+## Bridge window
 
-Open **Tools > Unity MCP > Bridge**. Every connection is local: the bridge listens on loopback
-only.
+Open **Tools > Unity MCP > Bridge**. Every connection is local: the bridge listens on loopback only.
 
-- Click the large state word to link or unlink (OFFLINE, LINKING, ONLINE).
-- Click a client name to write or remove its MCP configuration. A dot under the name means it is
-  wired; an amber dot means the configuration is outdated and a click rewrites it. The `+N` entry
-  lists more clients.
-- The `...` menu copies the endpoint, changes the port while offline, sets the logging level,
-  opens the Skills window, turns the rain background on or off (the same setting as in Matrix
-  Space, for machines where it lags), opens the logs and the config file, and reinstalls the server.
-- The window's tab icon dims while the editor is not linked.
+- Top left: the state (OFFLINE, LINKING, ONLINE, WORKING, PLAYTEST, FAULT) and the switch that links or
+  unlinks the editor. On a fault the switch retries the server.
+- Right column: the agents that are connected. The one holding the editor lock is highlighted with its task;
+  agents waiting for the editor show what they wait for, and a right click lets one go first or takes it out
+  of the queue.
+- Left column: the server address (copy it, or change the port while offline), who holds the editor and the
+  link to free the claim, the auth mode, how many tools are on (link to the Skills window) and the version.
+- Bottom row: click a client name to write or remove its MCP configuration. An orange bar means it is wired;
+  an orange name with a dot means the configuration is outdated and a click rewrites it. Right click copies
+  the config JSON.
+- The `•••` menu copies the endpoint, changes the port, sets the logging level, opens the Skills window, the
+  logs and the config file, reinstalls the server, checks for updates and opens the guide.
 
 ## Skills window
 

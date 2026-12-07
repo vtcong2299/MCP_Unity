@@ -518,7 +518,9 @@ namespace Feeder.MCP.Editor.UI
                 foreach (var waiter in state.Waiting)
                 {
                     var task = waiter.Task.Length > 0 ? "chờ: " + waiter.Task : "đang chờ";
-                    AddAgent(Owner(waiter.Owner), Format(Age(waiter.WaitingSinceUnixMs)) + " " + task, null, "mb-agent--waiter", null);
+                    var row = AddAgent(Owner(waiter.Owner), Format(Age(waiter.WaitingSinceUnixMs)) + " " + task, null, "mb-agent--waiter", "Chuột phải: cho đi trước hoặc gỡ khỏi hàng chờ");
+                    var captured = waiter;
+                    row.RegisterCallback<ContextClickEvent>(_ => BridgeLock.ShowWaiterMenu(captured, row.worldBound));
                     claimed.Add(waiter.SessionId);
                     claimed.Add(waiter.ClientName);
                     rows++;
@@ -554,7 +556,7 @@ namespace Feeder.MCP.Editor.UI
             return true;
         }
 
-        private void AddAgent(string name, string task, string? tag, string? classes, string? tooltip)
+        private VisualElement AddAgent(string name, string task, string? tag, string? classes, string? tooltip)
         {
             var row = new VisualElement();
             row.AddToClassList("mb-agent");
@@ -584,6 +586,7 @@ namespace Feeder.MCP.Editor.UI
             row.Add(head);
             row.Add(taskLabel);
             _agents?.Add(row);
+            return row;
         }
 
         private static string Owner(string owner) => owner.Length > 0 ? owner : "agent";

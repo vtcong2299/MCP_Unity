@@ -2,6 +2,17 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.2.0] - 2026-12-07
+
+### Changed
+- Icon cửa sổ màu cam. Nền cửa sổ Bridge tối hơn.
+- Chuột phải vào agent đang chờ trong cửa sổ Bridge để cho đi trước hoặc gỡ khỏi hàng chờ.
+
+### Removed
+- Hoạt hình hàng chờ khoá Editor (đoàn xe, thú cưng, mưa chữ trong xe), bộ vẽ mưa chữ `MatrixRainRenderer`, shader `FeederMatrixGlyph` và ảnh pets.
+- Skill nhập vai `matrix` (agent xưng là "the System", gọi người dùng là "The Architect").
+- Khai báo menu `Space (experimental)` không có chức năng.
+
 ## [VTC 2.1.1] - 2026-12-07
 
 ### Changed

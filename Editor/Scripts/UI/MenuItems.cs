@@ -30,7 +30,6 @@ namespace Feeder.MCP.Editor.UI
 
         [MenuItem(Root + "Skills", true)]
         [MenuItem(Root + "Bridge", true)]
-        [MenuItem(Root + "Space (experimental)", true)]
         [MenuItem(Root + "Hyper Testing (Experimental)", true)]
         [MenuItem(Root + "Server/Reinstall Binaries", true)]
         [MenuItem(Root + "Server/Delete Binaries", true)]

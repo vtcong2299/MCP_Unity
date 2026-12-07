@@ -2,7 +2,7 @@
 
 .mb-root {
     flex-grow: 1;
-    background-color: rgb(23, 20, 15);
+    background-color: rgb(9, 8, 6);
     color: rgb(239, 230, 214);
     font-size: 12px;
 }
@@ -27,9 +27,9 @@
     align-items: center;
     flex-shrink: 0;
     padding: 5px 7px;
-    background-color: rgb(33, 28, 21);
+    background-color: rgb(19, 16, 12);
     border-width: 1px;
-    border-color: rgb(58, 49, 36);
+    border-color: rgb(44, 37, 27);
     border-radius: 5px;
 }
 
@@ -74,8 +74,8 @@
     margin-left: 6px;
     border-radius: 9px;
     border-width: 1px;
-    border-color: rgb(58, 49, 36);
-    background-color: rgb(59, 51, 40);
+    border-color: rgb(44, 37, 27);
+    background-color: rgb(40, 34, 26);
     cursor: link;
 }
 
@@ -115,7 +115,7 @@
 .mb-state--fault .mb-state { color: rgb(255, 90, 79); }
 .mb-state--fault { border-color: rgb(110, 44, 38); }
 .mb-state--working,
-.mb-state--playtest { border-color: rgb(107, 74, 20); background-color: rgb(44, 34, 18); }
+.mb-state--playtest { border-color: rgb(107, 74, 20); background-color: rgb(32, 23, 10); }
 
 .mb-info {
     flex-grow: 1;
@@ -176,7 +176,7 @@
 }
 
 .mb-port .unity-base-text-field__input {
-    background-color: rgb(42, 36, 27);
+    background-color: rgb(28, 24, 18);
     color: rgb(255, 204, 77);
     border-color: rgb(255, 163, 26);
     border-radius: 3px;
@@ -222,8 +222,8 @@
 }
 
 .mb-menu:hover {
-    background-color: rgb(42, 36, 27);
-    border-color: rgb(58, 49, 36);
+    background-color: rgb(28, 24, 18);
+    border-color: rgb(44, 37, 27);
 }
 
 .mb-agents {
@@ -236,9 +236,9 @@
     flex-shrink: 0;
     margin-bottom: 4px;
     padding: 3px 6px;
-    background-color: rgb(33, 28, 21);
+    background-color: rgb(19, 16, 12);
     border-width: 1px;
-    border-color: rgb(58, 49, 36);
+    border-color: rgb(44, 37, 27);
     border-radius: 4px;
 }
 
@@ -287,7 +287,7 @@
 }
 
 .mb-agent--holder {
-    background-color: rgb(44, 34, 18);
+    background-color: rgb(32, 23, 10);
     border-color: rgb(107, 74, 20);
 }
 
@@ -304,7 +304,7 @@
     -unity-text-align: middle-center;
     color: rgb(111, 100, 83);
     border-width: 1px;
-    border-color: rgb(58, 49, 36);
+    border-color: rgb(44, 37, 27);
     border-radius: 4px;
 }
 
@@ -316,7 +316,7 @@
     overflow: hidden;
     padding: 3px 6px 4px 6px;
     border-top-width: 1px;
-    border-color: rgb(58, 49, 36);
+    border-color: rgb(44, 37, 27);
 }
 
 .mb-chip {

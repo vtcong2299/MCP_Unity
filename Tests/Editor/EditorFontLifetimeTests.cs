@@ -1,7 +1,6 @@
 #nullable enable
 
 using System.Linq;
-using System.Reflection;
 using Feeder.MCP.Editor.UI;
 using NUnit.Framework;
 using UnityEngine;
@@ -72,28 +71,6 @@ namespace Feeder.MCP.Editor.Tests
             Assert.That(reused, Is.SameAs(asset));
             Assert.That(reused!.material.hideFlags, Is.EqualTo(HideFlags.HideAndDontSave));
             Assert.That(reused.atlasTextures.Select(page => page.hideFlags), Has.All.EqualTo(HideFlags.HideAndDontSave));
-        }
-
-        [Test]
-        public void RainRenderer_FlagsTheFontMaterialAndAtlasItBinds()
-        {
-            var rain = new MatrixRainRenderer();
-            try
-            {
-                Assume.That(rain.EnsureResources(), "rain font or shader unavailable");
-                var rebuild = typeof(MatrixRainRenderer).GetMethod("RebuildGlyphCache", BindingFlags.Instance | BindingFlags.NonPublic);
-                Assert.That(rebuild, Is.Not.Null, "RebuildGlyphCache was renamed; update this test");
-
-                rebuild!.Invoke(rain, null);
-
-                var fontMaterial = rain.UIFont.material;
-                Assert.That(fontMaterial.hideFlags, Is.EqualTo(HideFlags.HideAndDontSave));
-                Assert.That(fontMaterial.mainTexture.hideFlags, Is.EqualTo(HideFlags.HideAndDontSave));
-            }
-            finally
-            {
-                rain.Dispose();
-            }
         }
     }
 }
