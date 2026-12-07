@@ -20,20 +20,41 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
+POOL = os.path.join(HERE, "..", "..", "Library", "MatrixHyperTesting", "pool.json")
+
+
+def clones():
+    with open(POOL, encoding="utf-8-sig") as handle:
+        return json.load(handle)["clones"]
+
+
 def port_of(target):
     if target.isdigit():
         return int(target)
     index = int(target.lower()[2:] if target.lower().startswith("hc") else target)
-    pool = os.path.join(HERE, "..", "..", "Library", "MatrixHyperTesting", "pool.json")
-    with open(pool, encoding="utf-8-sig") as handle:
-        for clone in json.load(handle)["clones"]:
-            if clone["index"] == index:
-                return clone["port"]
-    sys.exit("hc%d is not listed in %s" % (index, os.path.normpath(pool)))
+    for clone in clones():
+        if clone["index"] == index:
+            return clone["port"]
+    sys.exit("hc%d is not listed in %s" % (index, os.path.normpath(POOL)))
 
 
-def post(url, body, session=None, timeout=60.0):
+# the clone bridge requires a token; it sits in the clone's UserSettings, written when the clone was made
+def token_of(port):
+    try:
+        for clone in clones():
+            if clone["port"] == port and clone.get("root"):
+                path = os.path.join(clone["root"], "UserSettings", "Feeder-MCP-Config.json")
+                with open(path, encoding="utf-8-sig") as handle:
+                    return json.load(handle).get("token") or None
+    except (OSError, ValueError, KeyError):
+        pass
+    return None
+
+
+def post(url, body, session=None, timeout=60.0, token=None):
     headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
     if session:
         headers["Mcp-Session-Id"] = session
     request = urllib.request.Request(url, json.dumps(body).encode(), headers)
@@ -48,9 +69,10 @@ def call(port, tool, arguments, timeout=60.0):
     url = "http://localhost:%d/mcp" % port
     init = {"jsonrpc": "2.0", "id": 1, "method": "initialize",
             "params": {"protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "orchestrator", "version": "1"}}}
-    _, session = post(url, init, None, timeout)
-    post(url, {"jsonrpc": "2.0", "method": "notifications/initialized"}, session, timeout)
-    reply, _ = post(url, {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": tool, "arguments": arguments}}, session, timeout)
+    token = token_of(port)
+    _, session = post(url, init, None, timeout, token)
+    post(url, {"jsonrpc": "2.0", "method": "notifications/initialized"}, session, timeout, token)
+    reply, _ = post(url, {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": tool, "arguments": arguments}}, session, timeout, token)
     return reply
 
 

@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.3.1] - 2026-12-07
+
+### Fixed
+- Hyper Testing: `hc.py` gửi token của clone, trước đó mọi lệnh tới clone bị từ chối (401) vì bản VTC bật xác thực mặc định.
+- `hx.sh`, `hxf.sh` tìm Python theo thứ tự `python`, `python3`, `py`, rồi `uv run python`, thay vì chỉ gọi `python`. Hai file này luôn dùng xuống dòng LF.
+
 ## [VTC 2.3.0] - 2026-12-07
 
 ### Added
