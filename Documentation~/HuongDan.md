@@ -6,7 +6,7 @@ bạn nói việc cần làm bằng tiếng Việt, Claude tự chọn tool, t�
 ## Bắt đầu
 
 1. Mở project trong Unity trước, rồi mới mở Claude Code ở thư mục project.
-2. Lần đầu: vào **Tools > Unity MCP > Bridge**, bấm chữ trạng thái to cho tới khi hiện ONLINE, rồi bấm
+2. Lần đầu: vào **Tools > Unity MCP > Bridge**, bật công tắc ở góc trên trái cho tới khi hiện ONLINE, rồi bấm
    tên **Claude Code** để ghi `.mcp.json`. Các lần sau tự kết nối.
 3. Trong Claude gõ `/mcp`: thấy **UNITY-MCP** ở trạng thái connected là dùng được.
 4. Claude báo không kết nối được (ECONNREFUSED): Unity chưa mở hoặc server đang khởi động lại. Mở Unity,
@@ -20,7 +20,7 @@ vào cửa sổ Unity một lần.
 | Menu | Chức năng | Cách dùng |
 |---|---|---|
 | Getting Started | Trang hướng dẫn nhanh | Mở khi mới cài |
-| Bridge | Bật/tắt kết nối, ghi cấu hình cho từng agent | Bấm chữ trạng thái để bật/tắt. Bấm tên agent để ghi hoặc xoá cấu hình. Chấm vàng dưới tên: cấu hình cũ, bấm để ghi lại. Menu `...`: đổi cổng, mức log, mở log, cài lại server |
+| Bridge | Bật/tắt kết nối, xem agent đang chạy, ghi cấu hình cho từng agent | Góc trên trái: trạng thái và công tắc bật/tắt. Cột phải: agent đang chạy (ô cam là agent đang giữ Editor). Cột trái: server (copy, đổi cổng khi tắt), Editor (ai giữ, link "giải phóng"), token, số tool bật (link "skills"). Hàng dưới: bấm tên agent để ghi hoặc xoá cấu hình, gạch cam là đã cấu hình, chữ cam có chấm là cấu hình cũ, chuột phải để copy JSON. Nút `•••`: copy địa chỉ, đổi cổng, mức log, Skills, log, file cấu hình, cài lại server, cập nhật, hướng dẫn |
 | Skills | Danh sách tool, mỗi tool một công tắc | Bật tool hay dùng để Claude khỏi phải tự bật. Thanh dưới cùng cho biết số token mỗi lần gọi. **Core only** về bộ mặc định. Không nên **Enable all** (khoảng 50k token mỗi lần) |
 | Hyper Testing (Experimental) | Chạy nhiều Editor clone để test song song | Chỉ Windows, tốn nhiều RAM. Chỉ người dùng bật được |
 | VFX Studio (Experimental) | Cửa sổ dựng và xem trước hiệu ứng particle | Dùng cùng các tool `vfx-*` |

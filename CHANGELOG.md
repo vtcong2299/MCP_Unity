@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.1.1] - 2026-12-07
+
+### Changed
+- Hướng dẫn tiếng Việt mô tả cửa sổ Bridge mới.
+
 ## [VTC 2.1.0] - 2026-12-07
 
 ### Changed
