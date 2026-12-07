@@ -12,10 +12,6 @@ Hướng dẫn tiếng Việt từng chức năng và cách dùng: [Documentatio
   được dừng để chạy lại với token.
 - **Không đưa code vào bản build.** `Feeder.Fmp`, `Feeder.Json`, `Feeder.MCP.Player` chỉ biên dịch trong Editor.
   Cần điều khiển bản build trên máy (tính năng Player link) thì thêm `VTC_MCP_PLAYER` vào **Scripting Define Symbols**.
-- **Vào Play không reload domain** (menu **Tools > Unity MCP > Fast Play Mode**, tool MCP `playmode-fast`): bỏ bước reload
-  domain mỗi lần bấm Play. Trước khi bật, tool quét code game trong `Assets/` và liệt kê các biến `static` ghi được mà
-  không có hàm `[RuntimeInitializeOnLoadMethod]` đặt lại. Các biến này giữ giá trị của lần Play trước nếu không sửa.
-  Tool MCP tắt sẵn để tiết kiệm token; AI bật bằng `tool-set-enabled-state` khi cần.
 - **Không tự cấu hình DeepSeek.** Chỉ Claude Code được tự ghi cấu hình và skill.
 - **Không chạy ngầm khi chưa bật.** Bộ theo dõi build job (đọc file mỗi 2 giây) và GameObject
   `Feeder.MainThreadDispatcher` trong Play mode chỉ có khi MCP đã bật cho project.

@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.0.0] - 2026-12-07
+
+### Removed
+- Fast Play Mode: menu `Tools > Unity MCP > Fast Play Mode` và tool MCP `playmode-fast`. Bấm Play lại reload domain như mặc định của Unity.
+
 ## [VTC 1.2.1] - 2026-12-07
 
 ### Added

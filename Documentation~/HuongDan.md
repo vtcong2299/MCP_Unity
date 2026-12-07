@@ -22,7 +22,6 @@ vào cửa sổ Unity một lần.
 | Getting Started | Trang hướng dẫn nhanh | Mở khi mới cài |
 | Bridge | Bật/tắt kết nối, ghi cấu hình cho từng agent | Bấm chữ trạng thái để bật/tắt. Bấm tên agent để ghi hoặc xoá cấu hình. Chấm vàng dưới tên: cấu hình cũ, bấm để ghi lại. Menu `...`: đổi cổng, mức log, mở log, cài lại server |
 | Skills | Danh sách tool, mỗi tool một công tắc | Bật tool hay dùng để Claude khỏi phải tự bật. Thanh dưới cùng cho biết số token mỗi lần gọi. **Core only** về bộ mặc định. Không nên **Enable all** (khoảng 50k token mỗi lần) |
-| Fast Play Mode (no domain reload) | Vào Play không reload domain, nhanh hơn nhiều | Bấm để bật. Nếu project có biến static không được đặt lại, Unity hiện danh sách để bạn xem trước. Bật rồi mà game chạy sai ở lần Play thứ hai thì tắt đi |
 | Hyper Testing (Experimental) | Chạy nhiều Editor clone để test song song | Chỉ Windows, tốn nhiều RAM. Chỉ người dùng bật được |
 | VFX Studio (Experimental) | Cửa sổ dựng và xem trước hiệu ứng particle | Dùng cùng các tool `vfx-*` |
 | Server > Open Logs | Mở log của server | Khi kết nối lỗi |
@@ -65,7 +64,6 @@ Muốn bật lâu dài thì vào **Tools > Unity MCP > Skills**.
 | Test | `tests-run`, `tests-result` | Chạy Unity Test (EditMode/PlayMode) và xem kết quả | "Chạy test EditMode" |
 | | `reflection-method-find`, `reflection-method-call` | Tìm và gọi bất kỳ hàm nào, kể cả private | "Gọi hàm ClearData của FastSaveData" |
 | Play | `playtest` | Chạy kịch bản chơi trong `Docs/Playtest.md`: bấm nút bằng con trỏ, chụp ảnh, báo lỗi, trả lại save | "Playtest flow mua đồ" |
-| | `playmode-fast` | Bản VTC thêm: kiểm tra biến static, bật/tắt Fast Play Mode | "Kiểm tra project bật Fast Play Mode được không" |
 | | `watch` | Ghi lại lượt chơi của bạn trong Game view | "Ghi lại lúc tôi chơi rồi tóm tắt" |
 | | `wait-for` | Chờ một log hoặc một giá trị static | (Claude tự dùng khi test) |
 | Editor | `editor-application-get-state`, `editor-undo`, `editor-selection-set`, `game-view-size` | Trạng thái Editor, Undo/Redo, chọn object, đổi độ phân giải Game view | "Đặt Game view 1080x1920" |
