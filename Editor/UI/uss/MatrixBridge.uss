@@ -376,3 +376,20 @@
     border-radius: 2px;
     background-color: rgb(255, 122, 26);
 }
+
+.mb-toggle--mini {
+    width: 24px;
+    height: 13px;
+    margin-left: 6px;
+    border-radius: 7px;
+}
+
+.mb-toggle--mini .mb-toggle__knob {
+    width: 9px;
+    height: 9px;
+    border-radius: 5px;
+}
+
+.mb-toggle--mini.mb-toggle--on .mb-toggle__knob {
+    left: 12px;
+}

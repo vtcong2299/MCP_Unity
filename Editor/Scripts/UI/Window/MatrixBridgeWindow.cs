@@ -131,7 +131,11 @@ namespace Feeder.MCP.Editor.UI
             Unbind();
         }
 
-        private void OnFocus() => RefreshChips();
+        private void OnFocus()
+        {
+            RefreshChips();
+            RefreshDetails();
+        }
 
         public override void CreateGUI()
         {
@@ -451,6 +455,8 @@ namespace Feeder.MCP.Editor.UI
             var tools = AddLine("Tool", ToolCount(), null);
             AddLink(tools, "skills", MenuItems.ShowSkills);
 
+            AddHyperLine();
+
             _version ??= UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(MatrixBridgeWindow).Assembly)?.version ?? "?";
             AddLine("Bản", "v" + _version, "dim");
         }
@@ -469,6 +475,41 @@ namespace Feeder.MCP.Editor.UI
             line.Add(valueLabel);
             _info?.Add(line);
             return line;
+        }
+
+        // turning on goes through the Hyper Testing window, where only a person can confirm it
+        private void AddHyperLine()
+        {
+            if (!HyperTesting.HyperTestingActivation.IsSupportedPlatform)
+            {
+                AddLine("Hyper", "chỉ Windows", "dim");
+                return;
+            }
+            var on = HyperTesting.HyperTestingActivation.IsEnabled;
+            var line = AddLine("Hyper", on ? "bật" : "tắt", on ? "ok" : "dim");
+            line.tooltip = "Hyper Testing: chạy nhiều Editor clone để test song song (thử nghiệm, tốn RAM)";
+            var toggle = new VisualElement();
+            toggle.AddToClassList("mb-toggle");
+            toggle.AddToClassList("mb-toggle--mini");
+            toggle.EnableInClassList("mb-toggle--on", on);
+            var knob = new VisualElement { pickingMode = PickingMode.Ignore };
+            knob.AddToClassList("mb-toggle__knob");
+            toggle.Add(knob);
+            toggle.tooltip = on ? "Tắt Hyper Testing" : "Mở cửa sổ Hyper Testing để bật (cần gõ xác nhận)";
+            toggle.RegisterCallback<ClickEvent>(_ =>
+            {
+                if (HyperTesting.HyperTestingActivation.IsEnabled)
+                {
+                    HyperTesting.HyperTestingActivation.Disable();
+                    RefreshDetails();
+                }
+                else
+                {
+                    MenuItems.ShowHyperTesting();
+                }
+            });
+            line.Add(toggle);
+            AddLink(line, "mở", MenuItems.ShowHyperTesting);
         }
 
         private static void AddLink(VisualElement line, string text, Action onClick)
@@ -783,6 +824,8 @@ namespace Feeder.MCP.Editor.UI
                 menu.AddItem(new GUIContent("Mức log/" + level), MatrixPluginEditor.LogLevel == level, SetLogLevel, level);
             menu.AddSeparator(string.Empty);
             menu.AddItem(new GUIContent("Skills"), false, MenuItems.ShowSkills);
+            menu.AddItem(new GUIContent("Hyper Testing"), false, MenuItems.ShowHyperTesting);
+            menu.AddItem(new GUIContent("VFX Studio"), false, MenuItems.ShowVfxStudio);
             menu.AddItem(new GUIContent("Mở thư mục log"), false, MenuItems.OpenServerLogs);
             menu.AddItem(new GUIContent("Mở file cấu hình"), false, RevealConfigFile);
             menu.AddItem(new GUIContent("Cài lại server"), false, ReinstallServer);

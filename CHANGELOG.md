@@ -2,6 +2,15 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.3.0] - 2026-12-07
+
+### Added
+- Công tắc Hyper Testing trong cửa sổ Bridge. Tắt ngay tại chỗ; bật thì mở cửa sổ Hyper Testing để người dùng gõ xác nhận như trước.
+- Mục Hyper Testing và VFX Studio trong menu `•••`.
+
+### Changed
+- Icon mới: ô cam chuyển sắc với khối lập phương tối, bản xám khi chưa kết nối.
+
 ## [VTC 2.2.0] - 2026-12-07
 
 ### Changed

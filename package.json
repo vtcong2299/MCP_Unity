@@ -1,7 +1,7 @@
 {
   "name": "com.vtcong.mcp",
   "displayName": "Unity MCP",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "unity": "2022.3",
   "description": "MCP bridge cho Unity Editor, tach tu Matrix Bridge 2.0.0 (Feeder, MIT): bat xac thuc mac dinh, khong dua code vao ban build, chi kem server Windows va macOS.",
   "documentationUrl": "https://github.com/vtcong2299/MCP_Unity#readme",

@@ -116,11 +116,11 @@ Open **Tools > Unity MCP > Bridge**. Every connection is local: the bridge liste
   agents waiting for the editor show what they wait for, and a right click lets one go first or takes it out
   of the queue.
 - Left column: the server address (copy it, or change the port while offline), who holds the editor and the
-  link to free the claim, the auth mode, how many tools are on (link to the Skills window) and the version.
+  link to free the claim, the auth mode, how many tools are on (link to the Skills window), the Hyper Testing switch (turning it on opens the Hyper Testing window, where you confirm it) and the version.
 - Bottom row: click a client name to write or remove its MCP configuration. An orange bar means it is wired;
   an orange name with a dot means the configuration is outdated and a click rewrites it. Right click copies
   the config JSON.
-- The `•••` menu copies the endpoint, changes the port, sets the logging level, opens the Skills window, the
+- The `•••` menu copies the endpoint, changes the port, sets the logging level, opens the Skills, Hyper Testing and VFX Studio windows, the
   logs and the config file, reinstalls the server, checks for updates and opens the guide.
 
 ## Skills window
