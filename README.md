@@ -1,7 +1,9 @@
-# VTC MCP
+# Unity MCP (VTC)
 
 Bản tách (fork) từ [Matrix Bridge](https://github.com/DigitalGhost2362/TheMatrix) 2.0.0 của Feeder (giấy phép MIT),
 nối Unity Editor với các AI client qua MCP. Package `com.vtcong.mcp`, menu **Tools > Unity MCP**.
+
+Hướng dẫn tiếng Việt từng chức năng và cách dùng: [Documentation~/HuongDan.md](Documentation~/HuongDan.md).
 
 ## Khác với Matrix Bridge 2.0.0
 

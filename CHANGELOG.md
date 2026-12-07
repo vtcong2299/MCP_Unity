@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 1.2.1] - 2026-12-07
+
+### Added
+- Hướng dẫn tiếng Việt `Documentation~/HuongDan.md`: chức năng và cách dùng từng menu và tool.
+
 ## [VTC 1.2.0] - 2026-12-07
 
 ### Changed
