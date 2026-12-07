@@ -11,7 +11,7 @@ namespace Feeder.MCP.Editor.UI
 {
     public static class MenuItems
     {
-        public const string Root = "Tools/VTC MCP/";
+        public const string Root = "Tools/Unity MCP/";
 
         [MenuItem(Root + "Getting Started", priority = -21)]
         public static void RunMatrixSetup() => MatrixSetup.Run();

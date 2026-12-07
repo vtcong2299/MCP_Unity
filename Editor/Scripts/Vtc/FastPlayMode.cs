@@ -104,14 +104,14 @@ namespace Feeder.MCP.Editor.Vtc
             if (IsOn)
             {
                 Set(false);
-                Debug.Log("[VTC MCP] Fast Play Mode: OFF. Unity reloads the domain on every Play again.");
+                Debug.Log("[Unity MCP] Fast Play Mode: OFF. Unity reloads the domain on every Play again.");
                 return;
             }
 
             var risky = Audit();
             if (risky.Count > 0)
             {
-                Debug.LogWarning("[VTC MCP] " + Report(risky, int.MaxValue));
+                Debug.LogWarning("[Unity MCP] " + Report(risky, int.MaxValue));
                 if (!EditorUtility.DisplayDialog("Fast Play Mode",
                         $"Có {risky.Count} biến static trong code game chưa được đặt lại khi vào Play (danh sách ở Console).\n\n" +
                         "Không reload domain thì các biến này giữ giá trị của lần Play trước, game có thể chạy sai.",
@@ -119,7 +119,7 @@ namespace Feeder.MCP.Editor.Vtc
                     return;
             }
             Set(true);
-            Debug.Log("[VTC MCP] Fast Play Mode: ON. Play starts without a domain reload.");
+            Debug.Log("[Unity MCP] Fast Play Mode: ON. Play starts without a domain reload.");
         }
 
         [MenuItem(MenuPath, true)]

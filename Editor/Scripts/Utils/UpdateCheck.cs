@@ -236,7 +236,7 @@ namespace Feeder.MCP.Editor.Utils
                 windowTitle: "Matrix Bridge update",
                 title: $"Matrix Bridge {outcome.Latest} is available",
                 message: $"You have {outcome.Installed}. Update it in Window > Package Manager (Matrix Bridge > Update).\n\n" +
-                    "To stop this check: Tools > Feeder > Matrix Bridge > Update Check, for you or for this project.");
+                    "To stop this check: Tools > Unity MCP > Update Check, for you or for this project.");
         }
 
         #region Menu

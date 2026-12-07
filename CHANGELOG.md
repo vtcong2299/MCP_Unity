@@ -2,6 +2,11 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 1.2.0] - 2026-12-07
+
+### Changed
+- Menu đổi từ `Tools > VTC MCP` thành `Tools > Unity MCP`, tên hiển thị trong Package Manager là `Unity MCP`. Log của Fast Play Mode có tiền tố `[Unity MCP]`.
+
 ## [VTC 1.1.0] - 2026-12-03
 
 ### Changed

@@ -1,7 +1,7 @@
 # VTC MCP
 
 Bản tách (fork) từ [Matrix Bridge](https://github.com/DigitalGhost2362/TheMatrix) 2.0.0 của Feeder (giấy phép MIT),
-nối Unity Editor với các AI client qua MCP. Package `com.vtcong.mcp`, menu **Tools > VTC MCP**.
+nối Unity Editor với các AI client qua MCP. Package `com.vtcong.mcp`, menu **Tools > Unity MCP**.
 
 ## Khác với Matrix Bridge 2.0.0
 
@@ -10,7 +10,7 @@ nối Unity Editor với các AI client qua MCP. Package `com.vtcong.mcp`, menu 
   được dừng để chạy lại với token.
 - **Không đưa code vào bản build.** `Feeder.Fmp`, `Feeder.Json`, `Feeder.MCP.Player` chỉ biên dịch trong Editor.
   Cần điều khiển bản build trên máy (tính năng Player link) thì thêm `VTC_MCP_PLAYER` vào **Scripting Define Symbols**.
-- **Vào Play không reload domain** (menu **Tools > VTC MCP > Fast Play Mode**, tool MCP `playmode-fast`): bỏ bước reload
+- **Vào Play không reload domain** (menu **Tools > Unity MCP > Fast Play Mode**, tool MCP `playmode-fast`): bỏ bước reload
   domain mỗi lần bấm Play. Trước khi bật, tool quét code game trong `Assets/` và liệt kê các biến `static` ghi được mà
   không có hàm `[RuntimeInitializeOnLoadMethod]` đặt lại. Các biến này giữ giá trị của lần Play trước nếu không sửa.
   Tool MCP tắt sẵn để tiết kiệm token; AI bật bằng `tool-set-enabled-state` khi cần.
@@ -83,8 +83,8 @@ Installing the package changes nothing on a machine: no window opens, no server 
 is written until the person using the project turns Matrix on. Teammates who do not use MCP are
 never affected, even when the project is shared through version control.
 
-To turn it on, run **Tools > VTC MCP > Getting Started** once (see [Matrix Setup](#matrix-setup)). Until
-then the other items of the **Tools > VTC MCP** menu are greyed out. The choice is stored per
+To turn it on, run **Tools > Unity MCP > Getting Started** once (see [Matrix Setup](#matrix-setup)). Until
+then the other items of the **Tools > Unity MCP** menu are greyed out. The choice is stored per
 machine and per project folder, outside the project, so it is never committed. A saved window
 layout that includes Matrix windows or the Scene view toolbar (for example one checked in with the
 project) does not open them for someone who has not turned Matrix on.
@@ -98,19 +98,19 @@ Once Matrix is on, the package does this each time the editor loads:
    enabled tool listed in `skillTools` of `UserSettings/Feeder-MCP-Config.json` (default `script-execute` and
    `rql-query`). The other tools are described by the MCP tool list alone.
 
-For other AI clients, open **Tools > VTC MCP > Bridge** and click the client name at the
+For other AI clients, open **Tools > Unity MCP > Bridge** and click the client name at the
 bottom of the window to wire or unwire it. To turn Matrix off again, click the state word while it
-reads ONLINE: the server stops, the other **Tools > VTC MCP** items grey out again, and nothing
+reads ONLINE: the server stops, the other **Tools > Unity MCP** items grey out again, and nothing
 starts, opens or is written on the next load.
 
 Note: the server port is derived from the project's directory path, so `.mcp.json` differs
 between machines that clone the project to different paths. The file is rewritten with the local
-port on editor load. Do not commit it: run **Tools > VTC MCP > Getting Started** once per machine to
+port on editor load. Do not commit it: run **Tools > Unity MCP > Getting Started** once per machine to
 gitignore it.
 
 ## Matrix Bridge window
 
-Open **Tools > VTC MCP > Bridge**. Every connection is local: the bridge listens on loopback
+Open **Tools > Unity MCP > Bridge**. Every connection is local: the bridge listens on loopback
 only.
 
 - Click the large state word to link or unlink (OFFLINE, LINKING, ONLINE).
@@ -124,7 +124,7 @@ only.
 
 ## Skills window
 
-Open **Tools > VTC MCP > Skills**. It lists every MCP tool with its own switch.
+Open **Tools > Unity MCP > Skills**. It lists every MCP tool with its own switch.
 
 - Pick a group on the left or type in the search box; the All, On and Off buttons filter by state.
   **Unused 30d** lists tools nobody called in 30 days (candidates to turn off); **Off, called** lists tools that are off
@@ -141,7 +141,7 @@ Open **Tools > VTC MCP > Skills**. It lists every MCP tool with its own switch.
 
 ## Matrix Setup
 
-Run **Tools > VTC MCP > Getting Started** once on each machine. It:
+Run **Tools > Unity MCP > Getting Started** once on each machine. It:
 
 - turns Matrix on for the project on this machine: it starts the local server and links the editor;
 - adds `.mcp.json` and `.codex/config.toml` to the project's `.gitignore`; if a file is already committed, it prints
@@ -150,7 +150,7 @@ Run **Tools > VTC MCP > Getting Started** once on each machine. It:
   request. The core set is `script-execute`, `console-get-logs`, `assets-refresh`,
   `editor-application-set-state`, `screenshot-game-view`, `scene-open`, `scene-save`, `menu-execute`,
   `rql-query`, `unity-tool-list` and `tool-set-enabled-state`. Switch more on in
-  **Tools > VTC MCP > Skills**, or a client enables them on demand with `tool-set-enabled-state`;
+  **Tools > Unity MCP > Skills**, or a client enables them on demand with `tool-set-enabled-state`;
 - regenerates the agent skills;
 - changes these editor settings so agents can share the editor:
   - Preferences > Asset Pipeline > Auto Refresh: Disabled. A file an agent writes on disk no longer compiles the
@@ -161,7 +161,7 @@ Run **Tools > VTC MCP > Getting Started** once on each machine. It:
 
 The two Preferences apply to every Unity project on this machine; Run In Background is saved in
 `ProjectSettings/ProjectSettings.asset`. The first Setup records the values from before, and
-**Revert** in **Tools > VTC MCP > Getting Started** puts them back, removes the `.gitignore` lines Setup added,
+**Revert** in **Tools > Unity MCP > Getting Started** puts them back, removes the `.gitignore` lines Setup added,
 restores which tools were enabled, turns Matrix and Hyper Testing Mode off and closes the Matrix windows. Client
 configs and generated skill files stay.
 
@@ -316,7 +316,7 @@ packages, screenshots, profiler, UI inspection and VFX.
 
 Several clone editors play test one project in parallel, each driven by its own `hyper-playtester-N`
 subagent. It is off by default, Windows only, and only a person can turn it on, from
-**Tools > VTC MCP > Hyper Testing (Experimental)**. The switch is per machine and per project, and turns off
+**Tools > Unity MCP > Hyper Testing (Experimental)**. The switch is per machine and per project, and turns off
 again on every package update.
 
 - **Clones:** `up` creates the clones in `<project>.HyperClones/hc<N>`. `Assets` and the embedded packages
@@ -379,7 +379,7 @@ up, and runtime tools run in the player. Mark a static method:
 static string Hello([Description("Who to greet.")] string name = "world") => "hello " + name;
 ```
 
-- **Play mode:** switch on `Tools > VTC MCP > Server > Link Play Mode As Player`; each Play session then links.
+- **Play mode:** switch on `Tools > Unity MCP > Server > Link Play Mode As Player`; each Play session then links.
 - **Builds:** start the game with `-matrixPort <port> -matrixToken <token> [-matrixHost <host>] [-matrixProject <id>]`,
   or call `Feeder.MCP.Player.MatrixPlayer.Connect(host, port, token)`. The port is the one in the project's
   `.mcp.json`. Desktop and mobile players only (no WebGL). `runtime-ping` and `runtime-scene-info` ship as samples.

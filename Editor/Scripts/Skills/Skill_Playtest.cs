@@ -33,7 +33,7 @@ for a playtest; when a step cannot be expressed, say which verb is missing.
 - Follow `matrix-shared-editor`: `editor-lock-acquire` before the first run, `editor-lock-release` when done.
 - The run enters play mode itself, starting in the file's `start-scene` (the open scenes stay as they are), and
   leaves play mode at the end unless `stay=true`. It refuses while the project has compile errors.
-- `Tools > Feeder > Matrix Bridge > Getting Started` installs this skill with the others, and a package update that
+- `Tools > Unity MCP > Getting Started` installs this skill with the others, and a package update that
   changes a skill text rewrites the skill files on the next Editor load.
 
 ## 1. Is the file there and current?
