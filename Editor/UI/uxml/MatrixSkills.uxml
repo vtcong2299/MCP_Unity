@@ -5,7 +5,7 @@
                 <ui:Label text="SKILLS" class="sk-side__title sk-mono" />
                 <ui:Label name="sk-side-count" class="sk-side__count sk-mono" />
             </ui:VisualElement>
-            <ui:ScrollView name="sk-groups" class="sk-side__list" horizontal-scroller-visibility="Hidden" />
+            <ui:ScrollView name="sk-groups" class="sk-side__list" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden" />
             <ui:VisualElement class="sk-side__foot">
                 <ui:VisualElement name="sk-sync-dot" class="sk-dot" />
                 <ui:Label name="sk-sync" class="sk-side__sync" />
@@ -28,20 +28,20 @@
                         <ui:VisualElement name="sk-tick-lean" class="sk-meter__tick" />
                         <ui:VisualElement name="sk-tick-heavy" class="sk-meter__tick" />
                     </ui:VisualElement>
-                    <ui:Label name="sk-cost" class="sk-foot__cost sk-mono" tooltip="Tokens these skills add to every request while they are on." />
+                    <ui:Label name="sk-cost" class="sk-foot__cost sk-mono" tooltip="Số token các skill đang bật thêm vào mỗi lượt gọi." />
                     <ui:Label name="sk-tier" class="sk-foot__tier sk-mono" />
                 </ui:VisualElement>
                 <ui:VisualElement class="sk-foot__actions">
-                    <ui:Button name="sk-usage-refresh" text="Refresh usage" class="sk-btn" tooltip="Read the tool usage file again (Library/MatrixUsage)." />
-                    <ui:Button name="sk-core" text="Core only" class="sk-btn" />
-                    <ui:Button name="sk-all" text="Enable all" class="sk-btn" />
+                    <ui:Button name="sk-usage-refresh" text="Làm mới" class="sk-btn" tooltip="Đọc lại thống kê dùng tool (Library/MatrixUsage)." />
+                    <ui:Button name="sk-core" text="Chỉ core" class="sk-btn" tooltip="Chỉ bật các tool core, tắt phần còn lại." />
+                    <ui:Button name="sk-all" text="Bật hết" class="sk-btn" tooltip="Bật mọi tool (tốn token hơn)." />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="sk-off" class="sk-off">
-            <ui:Label text="MATRIX IS OFF" class="sk-off__title" />
-            <ui:Label text="Skills are managed by the local bridge. Set Matrix up to list and switch them." class="sk-off__text" />
-            <ui:Button name="sk-setup" text="Set up Matrix" class="sk-btn sk-btn--primary" />
+            <ui:Label text="MCP ĐANG TẮT" class="sk-off__title" />
+            <ui:Label text="Skill do bridge cục bộ quản lý. Cài đặt MCP để xem và bật tắt skill." class="sk-off__text" />
+            <ui:Button name="sk-setup" text="Cài đặt MCP" class="sk-btn sk-btn--primary" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

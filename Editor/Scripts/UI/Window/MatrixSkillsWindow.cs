@@ -29,7 +29,7 @@ namespace Feeder.MCP.Editor.UI
         private const int RevealRows = 8;
         private const int RevealStepMs = 26;
 
-        protected override string WindowTitle => "Matrix Skills";
+        protected override string WindowTitle => "MCP Skills";
         protected override string[] WindowUxmlPaths => _windowUxmlPaths;
         protected override string[] WindowUssPaths => _windowUssPaths;
 
@@ -108,9 +108,9 @@ namespace Feeder.MCP.Editor.UI
         {
             MatrixActivation.RequestWindow();
             var isNew = !HasOpenInstances<MatrixSkillsWindow>();
-            var window = GetWindow<MatrixSkillsWindow>("Matrix Skills");
+            var window = GetWindow<MatrixSkillsWindow>("MCP Skills");
             window.SetupWindowWithIcon();
-            window.minSize = new Vector2(600, 340);
+            window.minSize = new Vector2(260, 220);
             if (isNew)
                 window.position = new Rect(window.position.x, window.position.y, 780, 520);
             window.Focus();
@@ -188,7 +188,7 @@ namespace Feeder.MCP.Editor.UI
             _tickHeavy = tickHeavy;
             _cost = cost;
             _tier = tier;
-            _empty = new Label("> no skill matches");
+            _empty = new Label("Không có skill nào khớp");
             _empty.AddToClassList("sk-empty");
 
             _selected = null;
@@ -197,10 +197,10 @@ namespace Feeder.MCP.Editor.UI
             _manager = null;
             _syncPending = false;
             _built = true;
-            SetSync(false, "Skill files up to date");
+            SetSync(false, "File skill đã cập nhật");
 
-            var filter = new SegmentedControl("All", "On", "Off", "Unused 30d", "Off, called");
-            filter.tooltip = "Unused 30d: candidates to turn off. Off, called: off, but agents reached them through tool-call; candidates to turn on.";
+            var filter = new SegmentedControl("Tất cả", "Bật", "Tắt", "Ít dùng", "Tắt, có gọi");
+            filter.tooltip = "Ít dùng: không được gọi trong 30 ngày, có thể tắt. Tắt, có gọi: đang tắt nhưng agent vẫn gọi qua tool-call, nên bật.";
             filter.SetValueWithoutNotify(FilterAll);
             filter.RegisterCallback<ChangeEvent<int>>(OnFilterChanged);
             filterSlot.Add(filter);
@@ -315,7 +315,7 @@ namespace Feeder.MCP.Editor.UI
                 return;
             }
 
-            AddGroup(template, null, "*", "All skills");
+            AddGroup(template, null, "*", "Tất cả skill");
             foreach (var group in SkillCatalog.GroupsOf(_infos))
                 AddGroup(template, group, group.Mono, group.Name);
         }
@@ -341,8 +341,8 @@ namespace Feeder.MCP.Editor.UI
             {
                 button.AddManipulator(new ContextualMenuManipulator(evt =>
                 {
-                    evt.menu.AppendAction("Enable all in group", _ => SetGroupEnabled(group, true));
-                    evt.menu.AppendAction("Disable all in group", _ => SetGroupEnabled(group, false));
+                    evt.menu.AppendAction("Bật cả nhóm", _ => SetGroupEnabled(group, true));
+                    evt.menu.AppendAction("Tắt cả nhóm", _ => SetGroupEnabled(group, false));
                 }));
             }
             _groups.Add(button);
@@ -402,11 +402,11 @@ namespace Feeder.MCP.Editor.UI
             id.text = info.Name;
             core.style.display = info.IsCore ? DisplayStyle.Flex : DisplayStyle.None;
             risk.style.display = info.Risk == SkillRisk.ReadOnly ? DisplayStyle.None : DisplayStyle.Flex;
-            risk.text = info.Risk == SkillRisk.Destructive ? "destructive" : "writes";
+            risk.text = info.Risk == SkillRisk.Destructive ? "xoá được" : "ghi";
             risk.AddToClassList(info.Risk == SkillRisk.Destructive ? "sk-tag--destructive" : "sk-tag--writes");
             desc.text = info.Summary;
             cost.text = "~" + SkillCatalog.FormatTokens(info.Tokens);
-            cost.tooltip = $"About {info.Tokens} tokens per request while this skill is on.";
+            cost.tooltip = $"Khoảng {info.Tokens} token mỗi lượt khi bật skill này.";
             var tooltip = string.IsNullOrEmpty(info.Description) ? info.Name : $"{info.Title}\n\n{info.Description}";
             title.tooltip = tooltip;
             desc.tooltip = tooltip;
@@ -519,8 +519,8 @@ namespace Feeder.MCP.Editor.UI
                 return;
             _usage.TryGetValue(row.Info.Name, out var usage);
             row.Usage.text = ToolUsageStats.Describe(usage, DateTimeOffset.UtcNow);
-            row.Usage.tooltip = usage == null ? "No call in the last 30 days." :
-                $"{usage.Calls30} calls in 30 days, {usage.Errors30} failed or timed out, {usage.ViaToolCall30} through tool-call.";
+            row.Usage.tooltip = usage == null ? "Không được gọi trong 30 ngày qua." :
+                $"{usage.Calls30} lần gọi trong 30 ngày, {usage.Errors30} lỗi hoặc quá giờ, {usage.ViaToolCall30} qua tool-call.";
         }
 
         private void OnUsageRefreshClicked()
@@ -554,13 +554,13 @@ namespace Feeder.MCP.Editor.UI
             var query = _query.Trim();
             if (query.Length > 0)
             {
-                _title.text = "Results";
-                _subtitle.text = $"{_shown} of {_infos.Count} skills match \"{query}\"";
+                _title.text = "Kết quả";
+                _subtitle.text = $"{_shown}/{_infos.Count} skill khớp \"{query}\"";
             }
             else if (_selected == null)
             {
-                _title.text = "All skills";
-                _subtitle.text = $"{_infos.Count} skills - {manager.EnabledToolsCount} on";
+                _title.text = "Tất cả skill";
+                _subtitle.text = $"{_infos.Count} skill · {manager.EnabledToolsCount} đang bật";
             }
             else
             {
@@ -595,7 +595,7 @@ namespace Feeder.MCP.Editor.UI
                 view.Count.text = $"{enabled}/{rows.Count}";
             }
 
-            _sideCount.text = $"{manager.EnabledToolsCount} of {manager.TotalToolsCount} on";
+            _sideCount.text = $"{manager.EnabledToolsCount}/{manager.TotalToolsCount} bật";
             RefreshMeter(manager);
             if (_query.Trim().Length == 0 && _selected == null)
                 UpdateHeading();
@@ -616,7 +616,7 @@ namespace Feeder.MCP.Editor.UI
             if (missing.Count == 0)
                 return;
 
-            row.Hint.Add(MakeLabel("Works with", "sk-hint__text"));
+            row.Hint.Add(MakeLabel("Cần kèm", "sk-hint__text"));
             foreach (var name in missing)
             {
                 var link = new Button { text = _byName.TryGetValue(name, out var companion) ? companion.Title : name };
@@ -625,7 +625,7 @@ namespace Feeder.MCP.Editor.UI
                 link.RegisterCallback<ClickEvent>(OnHintClicked);
                 row.Hint.Add(link);
             }
-            row.Hint.Add(MakeLabel("(off)", "sk-hint__off"));
+            row.Hint.Add(MakeLabel("(đang tắt)", "sk-hint__off"));
         }
 
         private static Label MakeLabel(string text, string className)
@@ -648,8 +648,8 @@ namespace Feeder.MCP.Editor.UI
             _meter.EnableInClassList("sk-meter--heavy", cost == SkillCost.Heavy);
             _tier.EnableInClassList("sk-foot__tier--moderate", cost == SkillCost.Moderate);
             _tier.EnableInClassList("sk-foot__tier--heavy", cost == SkillCost.Heavy);
-            _tier.text = cost.ToString().ToUpperInvariant();
-            _cost.text = $"{manager.EnabledToolsCount} on - ~{SkillCatalog.FormatTokens(tokens)} tokens / request";
+            _tier.text = cost == SkillCost.Heavy ? "NẶNG" : cost == SkillCost.Moderate ? "VỪA" : "NHẸ";
+            _cost.text = $"{manager.EnabledToolsCount} bật · ~{SkillCatalog.FormatTokens(tokens)} token/lượt";
         }
 
         private void PlaceTick(VisualElement tick, int threshold)
@@ -710,7 +710,7 @@ namespace Feeder.MCP.Editor.UI
         private void ScheduleSync()
         {
             _syncPending = true;
-            SetSync(true, "Updating skill files...");
+            SetSync(true, "Đang cập nhật file skill...");
             _syncItem ??= rootVisualElement.schedule.Execute(SyncNow);
             _syncItem.ExecuteLater(SyncDelayMs);
         }
@@ -728,12 +728,12 @@ namespace Feeder.MCP.Editor.UI
             {
                 MatrixPluginEditor.Instance.Save();
                 var clients = BridgeAgents.RegenerateSkills();
-                SetSync(false, clients == 0 ? "No wired agent writes skill files" : "Skill files up to date");
+                SetSync(false, clients == 0 ? "Chưa agent nào nhận file skill" : "File skill đã cập nhật");
             }
             catch (Exception ex)
             {
                 Logger.LogError(ex, "{method} could not write the skill files.", nameof(SyncNow));
-                SetSync(false, "Skill files failed, see the Console");
+                SetSync(false, "Lỗi ghi file skill, xem Console");
             }
         }
 

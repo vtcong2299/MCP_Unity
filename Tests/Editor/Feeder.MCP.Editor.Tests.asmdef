@@ -11,7 +11,8 @@
         "Feeder.Logging",
         "Feeder.Rx",
         "Feeder.Fmp",
-        "Feeder.MCP.Player"
+        "Feeder.MCP.Player",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [
         "Editor"
@@ -24,7 +25,13 @@
     ],
     "autoReferenced": false,
     "defineConstraints": [],
-    "versionDefines": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "1.0.0",
+            "define": "MATRIX_UGUI"
+        }
+    ],
     "noEngineReferences": false,
     "optionalUnityReferences": [
         "TestAssemblies"

@@ -9,11 +9,11 @@ namespace Feeder.MCP.Editor.API
         public const string SkillId = "matrix-setup-checklist";
 
         [AiSkill(SkillId,
-@"Steps after Tools > Unity MCP > Setup that need a judgment about the project or admin rights: turning off domain reload on entering play mode (check the project's static state first and leave a note for later agents) and a Windows Defender exclusion for the project folder. Use when the user asks to finish or tune the Matrix setup on a machine or project.")]
+@"Steps after VTC > Unity MCP > Setup that need a judgment about the project or admin rights: turning off domain reload on entering play mode (check the project's static state first and leave a note for later agents) and a Windows Defender exclusion for the project folder. Use when the user asks to finish or tune the Matrix setup on a machine or project.")]
         public static string Markdown => @"
 # Matrix Setup Checklist
 
-`Tools > Unity MCP > Getting Started` already turned Matrix on and set Auto Refresh off,
+`VTC > Unity MCP > Getting Started` already turned Matrix on and set Auto Refresh off,
 Script Changes While Playing to Recompile After Finished Playing and
 Run In Background on (Revert in Getting Started undoes them). The steps below are left to you and the
 user because they depend on the project or need admin rights. Ask before each one; never do them silently.

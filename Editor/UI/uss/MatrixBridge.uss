@@ -393,3 +393,102 @@
 .mb-toggle--mini.mb-toggle--on .mb-toggle__knob {
     left: 12px;
 }
+
+/* window size classes come from McpWindowBase: mx-wide >= 760px, mx-narrow < 520px, mx-tiny < 340px,
+   mx-short < 260px tall, mx-tall = narrow and taller than wide (docked in a side column) */
+.mx-wide .mb-right {
+    width: 220px;
+}
+
+.mx-wide .mb-line__key {
+    width: 52px;
+}
+
+.mx-tiny .mb-main {
+    padding: 5px 5px 3px 5px;
+}
+
+.mx-tiny .mb-left {
+    min-width: 100px;
+    margin-right: 5px;
+}
+
+.mx-tiny .mb-right {
+    width: 116px;
+}
+
+.mx-tiny .mb-status {
+    padding: 4px 5px;
+}
+
+.mx-tiny .mb-dot {
+    margin-right: 5px;
+}
+
+.mx-tiny .mb-state {
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.mx-tiny .mb-line__key {
+    width: 36px;
+    font-size: 10px;
+}
+
+.mx-tiny .mb-line__value {
+    font-size: 10px;
+}
+
+.mx-tiny .mb-link {
+    margin-left: 4px;
+}
+
+.mx-tiny .mb-agent {
+    padding: 3px 5px;
+}
+
+.mx-tiny .mb-agent__task {
+    white-space: normal;
+}
+
+.mx-tiny .mb-chip {
+    margin: 0 1px;
+    padding: 1px 3px 5px 3px;
+}
+
+.mx-tiny .mb-chip__text {
+    font-size: 10px;
+}
+
+.mx-tall .mb-main {
+    flex-direction: column;
+}
+
+.mx-tall .mb-left {
+    flex-grow: 0;
+    flex-shrink: 0;
+    margin-right: 0;
+}
+
+.mx-tall .mb-info {
+    flex-grow: 0;
+}
+
+.mx-tall .mb-right {
+    width: auto;
+    flex-grow: 1;
+    min-height: 60px;
+    margin-top: 4px;
+}
+
+.mx-tall .mb-agent__task {
+    white-space: normal;
+}
+
+.mx-short .mb-main {
+    padding-top: 4px;
+}
+
+.mx-short .mb-info {
+    margin-top: 3px;
+}

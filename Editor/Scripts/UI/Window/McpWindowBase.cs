@@ -46,7 +46,32 @@ namespace Feeder.MCP.Editor.UI
 
             visualTree.CloneTree(rootVisualElement);
             ApplyStyleSheets(rootVisualElement);
+            rootVisualElement.UnregisterCallback<GeometryChangedEvent>(OnRootResized);
+            rootVisualElement.RegisterCallback<GeometryChangedEvent>(OnRootResized);
             OnGUICreated(rootVisualElement);
+        }
+
+        public const float TinyBelow = 340f;
+        public const float NarrowBelow = 520f;
+        public const float WideFrom = 760f;
+        public const float ShortBelow = 260f;
+
+        // uss has no media queries: the root carries mx-tiny / mx-narrow / mx-wide / mx-short / mx-tall for the sheets to key on
+        public static void ApplySizeClasses(VisualElement root, float width, float height)
+        {
+            if (float.IsNaN(width) || width <= 0f)
+                return;
+            root.EnableInClassList("mx-tiny", width < TinyBelow);
+            root.EnableInClassList("mx-narrow", width < NarrowBelow);
+            root.EnableInClassList("mx-wide", width >= WideFrom);
+            root.EnableInClassList("mx-short", !float.IsNaN(height) && height < ShortBelow);
+            root.EnableInClassList("mx-tall", width < NarrowBelow && height > width * 1.25f);
+        }
+
+        private static void OnRootResized(GeometryChangedEvent evt)
+        {
+            if (evt.target is VisualElement root)
+                ApplySizeClasses(root, evt.newRect.width, evt.newRect.height);
         }
 
         protected virtual void OnGUICreated(VisualElement root)

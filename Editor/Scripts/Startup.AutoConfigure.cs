@@ -37,7 +37,7 @@ namespace Feeder.MCP.Editor
             }
             catch (Exception e)
             {
-                _logger.LogError(e, "MCP agent auto-configure failed; editor load is unaffected. Wire the agent manually in Tools/Unity MCP/Bridge.");
+                _logger.LogError(e, "MCP agent auto-configure failed; editor load is unaffected. Wire the agent manually in VTC/Unity MCP/Bridge.");
             }
         }
 
@@ -74,7 +74,7 @@ namespace Feeder.MCP.Editor
             }
             catch (Exception e)
             {
-                _logger.LogError(e, "MCP agent auto-configure failed; editor load is unaffected. Wire the agent manually in Tools/Unity MCP/Bridge.");
+                _logger.LogError(e, "MCP agent auto-configure failed; editor load is unaffected. Wire the agent manually in VTC/Unity MCP/Bridge.");
             }
         }
     }

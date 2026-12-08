@@ -1,23 +1,23 @@
 .sk-root {
-    --sk-bg: rgb(3, 8, 5);
-    --sk-bg2: rgb(6, 13, 9);
-    --sk-bg3: rgb(10, 21, 14);
-    --sk-bg4: rgb(14, 28, 19);
-    --sk-line: rgba(0, 255, 65, 0.11);
-    --sk-line2: rgba(0, 255, 65, 0.24);
-    --sk-text: rgb(228, 252, 233);
-    --sk-dim: rgb(166, 216, 180);
-    --sk-faint: rgb(104, 164, 122);
-    --sk-ac: rgb(0, 255, 65);
-    --sk-acbg: rgba(0, 255, 65, 0.10);
-    --sk-warn: rgb(255, 209, 102);
-    --sk-bad: rgb(255, 125, 99);
+    --sk-bg: rgb(9, 8, 6);
+    --sk-bg2: rgb(19, 16, 12);
+    --sk-bg3: rgb(28, 24, 18);
+    --sk-bg4: rgb(40, 34, 26);
+    --sk-line: rgb(44, 37, 27);
+    --sk-line2: rgba(255, 163, 26, 0.28);
+    --sk-text: rgb(239, 230, 214);
+    --sk-dim: rgb(163, 149, 128);
+    --sk-faint: rgb(111, 100, 83);
+    --sk-ac: rgb(255, 163, 26);
+    --sk-acbg: rgba(255, 163, 26, 0.12);
+    --sk-warn: rgb(255, 204, 77);
+    --sk-bad: rgb(255, 90, 79);
     flex-grow: 1;
     flex-direction: row;
     overflow: hidden;
     background-color: var(--sk-bg);
     color: var(--sk-text);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .sk-side {
@@ -111,7 +111,7 @@
 .sk-group:hover,
 .sk-group:active,
 .sk-group:focus {
-    background-color: rgba(0, 255, 65, 0.05);
+    background-color: rgba(255, 163, 26, 0.05);
     border-width: 0;
 }
 
@@ -155,7 +155,7 @@
 }
 
 .sk-group--on .sk-group__mono {
-    color: rgb(3, 8, 5);
+    color: rgb(26, 18, 6);
     border-color: var(--sk-ac);
     background-color: var(--sk-ac);
 }
@@ -165,7 +165,7 @@
     flex-shrink: 1;
     margin: 0;
     padding: 0;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--sk-dim);
     white-space: nowrap;
     overflow: hidden;
@@ -203,7 +203,7 @@
 .sk-head__title {
     margin: 0;
     padding: 0;
-    font-size: 18px;
+    font-size: 16px;
     -unity-font-style: bold;
     -unity-text-align: middle-left;
     color: var(--sk-text);
@@ -212,7 +212,7 @@
 .sk-head__sub {
     margin: 2px 0 0 0;
     padding: 0;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--sk-dim);
     white-space: nowrap;
     overflow: hidden;
@@ -261,11 +261,11 @@
     border-width: 0;
     background-color: rgba(0, 0, 0, 0);
     color: var(--sk-text);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .sk-root .sk-search .unity-search-field-base__text-field__input:focus {
-    background-color: rgba(0, 255, 65, 0.06);
+    background-color: rgba(255, 163, 26, 0.06);
 }
 
 #sk-filter-slot {
@@ -283,7 +283,7 @@
 }
 
 .sk-root .segmented-control__highlight {
-    background-color: rgba(0, 255, 65, 0.18);
+    background-color: rgba(255, 163, 26, 0.18);
 }
 
 .sk-root .segmented-control__segment {
@@ -334,11 +334,11 @@
     margin-left: 2px;
     border-width: 0;
     border-radius: 3px;
-    background-color: rgba(0, 255, 65, 0.22);
+    background-color: rgba(255, 163, 26, 0.22);
 }
 
 .sk-root .unity-scroller .unity-base-slider__dragger:hover {
-    background-color: rgba(0, 255, 65, 0.4);
+    background-color: rgba(255, 163, 26, 0.4);
 }
 
 .sk-list__header {
@@ -376,7 +376,7 @@
 }
 
 .sk-row:hover {
-    background-color: rgba(0, 255, 65, 0.045);
+    background-color: rgba(255, 163, 26, 0.045);
 }
 
 .sk-row--pre {
@@ -400,7 +400,7 @@
     flex-shrink: 0;
     margin: 0 7px 0 0;
     padding: 0;
-    font-size: 14px;
+    font-size: 13px;
     -unity-font-style: bold;
     white-space: nowrap;
     overflow: hidden;
@@ -415,7 +415,7 @@
     padding: 2px 6px 2px 6px;
     border-radius: 3px;
     background-color: rgba(0, 0, 0, 0);
-    color: rgb(120, 232, 150);
+    color: rgb(207, 196, 178);
     font-size: 11px;
     -unity-text-align: middle-center;
     border-width: 1px;
@@ -431,7 +431,7 @@
 }
 
 .sk-tag--core {
-    color: rgb(3, 8, 5);
+    color: rgb(26, 18, 6);
     background-color: var(--sk-ac);
     border-color: var(--sk-ac);
     -unity-font-style: bold;
@@ -439,14 +439,14 @@
 
 .sk-tag--writes {
     color: var(--sk-warn);
-    background-color: rgba(255, 209, 102, 0.14);
-    border-color: rgba(255, 209, 102, 0.4);
+    background-color: rgba(255, 204, 77, 0.14);
+    border-color: rgba(255, 204, 77, 0.4);
 }
 
 .sk-tag--destructive {
     color: var(--sk-bad);
-    background-color: rgba(255, 125, 99, 0.14);
-    border-color: rgba(255, 125, 99, 0.45);
+    background-color: rgba(255, 90, 79, 0.14);
+    border-color: rgba(255, 90, 79, 0.45);
 }
 
 .sk-row__usage {
@@ -463,7 +463,7 @@
 .sk-row__desc {
     margin: 4px 0 0 0;
     padding: 0;
-    font-size: 13px;
+    font-size: 12px;
     color: var(--sk-dim);
     white-space: nowrap;
     overflow: hidden;
@@ -511,7 +511,7 @@
 .sk-hint__link:focus {
     border-width: 0;
     background-color: rgba(0, 0, 0, 0);
-    color: rgb(255, 232, 170);
+    color: rgb(255, 226, 150);
 }
 
 .sk-row__cost {
@@ -520,7 +520,7 @@
     margin: 0 14px 0 14px;
     padding: 0;
     font-size: 11px;
-    color: rgb(120, 232, 150);
+    color: rgb(255, 204, 77);
     -unity-text-align: middle-right;
 }
 
@@ -573,7 +573,7 @@
 
 .sk-sw .unity-toggle__input:checked > .unity-toggle__checkmark {
     background-image: none;
-    background-color: rgb(4, 21, 11);
+    background-color: rgb(26, 18, 6);
     translate: 13px 0;
 }
 
@@ -640,7 +640,7 @@
     top: 0;
     bottom: 0;
     width: 1px;
-    background-color: rgba(0, 255, 65, 0.3);
+    background-color: rgba(255, 163, 26, 0.3);
 }
 
 .sk-foot__cost {
@@ -689,24 +689,24 @@
 .sk-btn:focus {
     color: var(--sk-ac);
     border-color: var(--sk-ac);
-    background-color: rgba(0, 255, 65, 0.08);
+    background-color: rgba(255, 163, 26, 0.08);
 }
 
 .sk-btn:active {
-    background-color: rgba(0, 255, 65, 0.16);
+    background-color: rgba(255, 163, 26, 0.16);
 }
 
 .sk-btn--primary,
 .sk-btn--primary:focus {
-    color: rgb(4, 21, 11);
+    color: rgb(26, 18, 6);
     background-color: var(--sk-ac);
     border-color: var(--sk-ac);
 }
 
 .sk-btn--primary:hover {
-    color: rgb(4, 21, 11);
-    background-color: rgb(110, 255, 140);
-    border-color: rgb(110, 255, 140);
+    color: rgb(26, 18, 6);
+    background-color: rgb(255, 204, 77);
+    border-color: rgb(255, 204, 77);
 }
 
 .sk-off {
@@ -741,4 +741,182 @@
     white-space: normal;
     color: var(--sk-dim);
     -unity-text-align: middle-center;
+}
+
+/* the scroller track is 10px wide; Unity's default slider is 12px and spilled past it */
+.sk-root .unity-scroller--vertical .unity-scroller__slider {
+    width: 10px;
+    min-width: 10px;
+}
+
+/* window size classes come from McpWindowBase: mx-wide >= 760px, mx-narrow < 520px, mx-tiny < 340px, mx-short < 260px tall */
+.mx-wide .sk-side {
+    width: 232px;
+}
+
+.mx-narrow .sk-side {
+    width: 46px;
+}
+
+.mx-narrow .sk-side__head,
+.mx-narrow .sk-group__name,
+.mx-narrow .sk-group__count,
+.mx-narrow .sk-side__sync {
+    display: none;
+}
+
+.mx-narrow .sk-side__list .unity-scroll-view__content-container {
+    padding: 8px 4px 8px 4px;
+}
+
+.mx-narrow .sk-group {
+    justify-content: center;
+    padding: 0;
+}
+
+.mx-narrow .sk-group__mono {
+    margin: 0;
+}
+
+.mx-narrow .sk-side__foot {
+    justify-content: center;
+    padding: 11px 0 11px 0;
+}
+
+.mx-narrow .sk-head {
+    padding: 10px 12px 6px 12px;
+}
+
+.mx-narrow .sk-bar {
+    flex-wrap: wrap;
+    padding: 0 12px 6px 12px;
+}
+
+.mx-narrow .sk-root .sk-search {
+    flex-basis: auto;
+    width: 100%;
+    margin: 0 0 6px 0;
+}
+
+.mx-narrow #sk-filter-slot {
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.mx-narrow .sk-root .segmented-control__segment {
+    padding: 3px 7px 3px 7px;
+}
+
+.mx-narrow .sk-list .unity-scroll-view__content-container {
+    padding: 0 12px 8px 12px;
+}
+
+.mx-narrow .sk-row {
+    padding: 9px 8px 9px 8px;
+}
+
+.mx-narrow .sk-row__cost {
+    display: none;
+}
+
+.mx-narrow .sk-row__title {
+    flex-shrink: 1;
+}
+
+.mx-narrow .sk-sw {
+    margin-left: 8px;
+}
+
+.mx-narrow .sk-foot {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 7px 12px 8px 12px;
+}
+
+.mx-narrow .sk-foot__actions {
+    justify-content: flex-end;
+    margin-top: 6px;
+}
+
+.mx-narrow .sk-meter {
+    width: 60px;
+}
+
+.mx-narrow .sk-btn {
+    margin-left: 5px;
+    padding: 3px 7px 3px 7px;
+}
+
+.mx-tiny .sk-side {
+    width: 42px;
+}
+
+.mx-tiny .sk-group__mono {
+    width: 24px;
+}
+
+.mx-tiny .sk-head__sub,
+.mx-tiny .sk-row__usage,
+.mx-tiny .sk-tag--id,
+.mx-tiny .sk-meter,
+.mx-tiny #sk-usage-refresh {
+    display: none;
+}
+
+.mx-tiny .sk-head {
+    padding: 8px 10px 4px 10px;
+}
+
+.mx-tiny .sk-head__title {
+    font-size: 14px;
+}
+
+.mx-tiny .sk-bar,
+.mx-tiny .sk-list .unity-scroll-view__content-container {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.mx-tiny .sk-root .segmented-control__segment {
+    padding: 3px 5px 3px 5px;
+    font-size: 10px;
+}
+
+.mx-tiny .sk-row__desc {
+    font-size: 11px;
+}
+
+.mx-short .sk-head {
+    display: none;
+}
+
+.mx-short .sk-bar {
+    padding-top: 6px;
+}
+
+.mx-short .sk-row__usage {
+    display: none;
+}
+
+.sk-root .unity-scroller--vertical .unity-base-slider__tracker {
+    left: 0;
+    right: 0;
+    width: auto;
+    margin: 0;
+}
+
+
+/* a short window keeps the footer on one row so the list keeps its height */
+.mx-short .sk-foot {
+    flex-direction: row;
+    align-items: center;
+    padding: 5px 10px 5px 10px;
+}
+
+.mx-short .sk-foot__actions {
+    margin-top: 0;
+}
+
+.mx-short .sk-meter {
+    display: none;
 }

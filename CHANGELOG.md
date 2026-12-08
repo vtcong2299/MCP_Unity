@@ -2,6 +2,25 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.4.0] - 2026-12-08
+
+### Added
+- Tool `project-audit` (chỉ đọc): script bị mất, reference bị mất, asset không dùng, các asset đang tham chiếu tới một asset.
+- Tool `ugui-inspect` (chỉ đọc): cây Canvas uGUI kèm cờ lỗi bố cục: text tràn, phần tử ra ngoài cha hoặc màn hình, ngoài safe area, anchor co về một điểm nhưng phủ gần hết cha, ảnh trong suốt chặn click, nút bị che. TextMeshPro đọc qua reflection nên không cần cài TMP.
+- Tool `vtc-runtime`: trạng thái lúc chạy của UIPanel, FSM, pool, event bus và FastSave; mở/đóng panel khi Play; đọc và ghi khoá FastSave. Các gói VTC được tìm lúc chạy, project thiếu gói nào thì action đó trả `[not-installed]`.
+- Tool `asset-import`: đọc, kiểm tra (`audit`) và sửa hàng loạt import setting của texture, audio, model, có `dryRun`.
+- Tool `play-control`: timeScale, chạy từng frame, tạm dừng/tiếp tục, giả lập phím (Input System), chạm vào một điểm màn hình qua EventSystem. timeScale tự về 1 khi thoát Play.
+- Nhóm skill `Game`.
+
+### Changed
+- Menu chuyển từ `Tools > Unity MCP` sang `VTC > Unity MCP`, chung menu với các công cụ VTC khác.
+- Cửa sổ Bridge và Skills tự đổi bố cục theo kích thước cửa sổ (nhỏ, hẹp, rộng, thấp, hẹp và cao). Cửa sổ Skills thu cột nhóm thành dãy biểu tượng khi hẹp; Bridge xếp danh sách agent xuống dưới khi dock ở cột bên. Kích thước tối thiểu: Bridge 220x150, Skills 260x220.
+- Cửa sổ Skills dùng chung bảng màu cam của Bridge và chuyển chữ sang tiếng Việt. Tên cửa sổ đổi thành "MCP Skills".
+- Bridge gộp nhiều phiên của cùng một agent thành một dòng `×N`; rê chuột vào dòng thông tin hoặc agent để xem đủ chữ bị cắt.
+
+### Fixed
+- Thanh cuộn của cửa sổ Skills tràn 3px ra ngoài rãnh.
+
 ## [VTC 2.3.1] - 2026-12-07
 
 ### Fixed

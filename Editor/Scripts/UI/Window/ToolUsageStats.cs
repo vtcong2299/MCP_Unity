@@ -96,17 +96,17 @@ namespace Feeder.MCP.Editor.UI
         public static string Describe(ToolUsage? usage, DateTimeOffset now)
         {
             if (usage == null || usage.Calls30 == 0)
-                return "not used in 30 days";
-            var text = $"{usage.Calls7} calls / 7d - {usage.Calls30} / 30d - last {Ago(now - usage.LastUsed!.Value)}";
+                return "không dùng trong 30 ngày";
+            var text = $"{usage.Calls7} lần / 7 ngày · {usage.Calls30} / 30 ngày · gần nhất {Ago(now - usage.LastUsed!.Value)}";
             if (usage.Errors30 > 0)
-                text += $" - {usage.ErrorRate:P0} errors";
+                text += $" · {usage.ErrorRate:P0} lỗi";
             return text;
         }
 
         static string Ago(TimeSpan span)
-            => span.TotalMinutes < 1 ? "just now"
-                : span.TotalHours < 1 ? $"{(int)span.TotalMinutes}m ago"
-                : span.TotalDays < 1 ? $"{(int)span.TotalHours}h ago"
-                : $"{(int)span.TotalDays}d ago";
+            => span.TotalMinutes < 1 ? "vừa xong"
+                : span.TotalHours < 1 ? $"{(int)span.TotalMinutes} phút trước"
+                : span.TotalDays < 1 ? $"{(int)span.TotalHours} giờ trước"
+                : $"{(int)span.TotalDays} ngày trước";
     }
 }

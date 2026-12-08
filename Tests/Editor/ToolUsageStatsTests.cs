@@ -38,9 +38,9 @@ namespace Feeder.MCP.Editor.Tests
         [Test]
         public void Describe_SaysWhenAToolWasNotUsed()
         {
-            Assert.AreEqual("not used in 30 days", ToolUsageStats.Describe(null, Now));
+            Assert.AreEqual("không dùng trong 30 ngày", ToolUsageStats.Describe(null, Now));
             var usage = ToolUsageStats.Aggregate(new[] { Line("x", Now.AddHours(-2), "timeout") }, Now)["x"];
-            StringAssert.Contains("last 2h ago", ToolUsageStats.Describe(usage, Now));
+            StringAssert.Contains("gần nhất 2 giờ trước", ToolUsageStats.Describe(usage, Now));
             StringAssert.Contains("100", ToolUsageStats.Describe(usage, Now));
         }
     }

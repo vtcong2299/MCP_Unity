@@ -96,20 +96,21 @@ namespace Feeder.MCP.Editor.UI
 
         static readonly SkillGroup[] _known =
         {
-            new SkillGroup("Query", "RQ", "Read and change many objects with one query."),
-            new SkillGroup("Scenes", "SC", "Open, save and switch scenes."),
-            new SkillGroup("GameObjects", "GO", "Find, create and edit objects in the open scene."),
-            new SkillGroup("Assets", "AS", "Search, read and edit files in the project."),
-            new SkillGroup("Prefabs", "PF", "Open, edit and place prefabs."),
-            new SkillGroup("Code & Tests", "CS", "Read and write scripts, run C#, run tests."),
-            new SkillGroup("Vision", "VW", "Screenshots and UI Toolkit inspection."),
-            new SkillGroup("Editor", "ED", "Play mode, selection and the console."),
-            new SkillGroup("Packages", "PK", "Search, install and remove packages."),
-            new SkillGroup("Profiler", "PR", "Capture frames and read performance data."),
-            new SkillGroup("Rendering", "RN", "Lighting, Volumes and render pipeline."),
-            new SkillGroup("Animation", "AN", "Create clips, curves and animator controllers."),
-            new SkillGroup("Build", "BD", "Build the player as a background job."),
-            new SkillGroup("Matrix", "MX", "Let agents manage their own skills."),
+            new SkillGroup("Query", "RQ", "Đọc và sửa nhiều object bằng một câu query."),
+            new SkillGroup("Scenes", "SC", "Mở, lưu và chuyển scene."),
+            new SkillGroup("GameObjects", "GO", "Tìm, tạo và sửa object trong scene đang mở."),
+            new SkillGroup("Assets", "AS", "Tìm, đọc, sửa asset; import setting và kiểm tra project."),
+            new SkillGroup("Prefabs", "PF", "Mở, sửa và đặt prefab."),
+            new SkillGroup("Code & Tests", "CS", "Đọc, ghi script, chạy C#, chạy test."),
+            new SkillGroup("Vision", "VW", "Chụp màn hình, soi UI Toolkit và uGUI."),
+            new SkillGroup("Editor", "ED", "Play mode, điều khiển lúc chơi, selection và console."),
+            new SkillGroup("Packages", "PK", "Tìm, cài và gỡ package."),
+            new SkillGroup("Profiler", "PR", "Chụp frame và đọc số liệu hiệu năng."),
+            new SkillGroup("Rendering", "RN", "Ánh sáng, Volume và render pipeline."),
+            new SkillGroup("Animation", "AN", "Tạo clip, curve và animator controller."),
+            new SkillGroup("Build", "BD", "Build game chạy nền."),
+            new SkillGroup("Game", "GM", "Trạng thái game lúc chạy: UI, FSM, pool, event, save (gói VTC nếu có)."),
+            new SkillGroup("Matrix", "MX", "Cho agent tự quản lý skill."),
         };
 
         // first title segment -> known group, and how many leading segments the row label drops
@@ -138,6 +139,7 @@ namespace Feeder.MCP.Editor.UI
             ["Settings"] = ("Editor", 0),
             ["ScriptableObject"] = ("Assets", 0),
             ["Physics"] = ("GameObjects", 0),
+            ["Game"] = ("Game", 1),
             ["Tool"] = ("Matrix", 0),
             ["Skill (Tool)"] = ("Matrix", 0),
             ["Ping"] = ("Matrix", 0),

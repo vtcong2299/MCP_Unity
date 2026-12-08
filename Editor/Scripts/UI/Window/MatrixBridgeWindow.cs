@@ -78,7 +78,7 @@ namespace Feeder.MCP.Editor.UI
             var isNew = !HasOpenInstances<MatrixBridgeWindow>();
             var window = GetWindow<MatrixBridgeWindow>(Title);
             window.SetupWindowWithIcon(dim: window._titleDim);
-            window.minSize = new Vector2(300, 170);
+            window.minSize = new Vector2(220, 150);
             if (isNew)
                 window.position = new Rect(window.position.x, window.position.y, 360, 230);
             window.Focus();
@@ -467,7 +467,7 @@ namespace Feeder.MCP.Editor.UI
             line.AddToClassList("mb-line");
             var keyLabel = new Label(key);
             keyLabel.AddToClassList("mb-line__key");
-            var valueLabel = new Label(value) { name = "mb-line-value" };
+            var valueLabel = new Label(value) { name = "mb-line-value", tooltip = value };
             valueLabel.AddToClassList("mb-line__value");
             if (tone != null)
                 valueLabel.AddToClassList("mb-line__value--" + tone);
@@ -569,12 +569,15 @@ namespace Feeder.MCP.Editor.UI
             }
 
             var others = _previewActive ? Enumerable.Repeat<McpClientData?>(null, _previewClients) : _clients.Select(c => (McpClientData?)c);
-            foreach (var client in others)
+            // several sessions of the same client read as one row with a count, not as identical cards
+            var idle = others.Where(client => client == null || !Claim(claimed, client)).ToList();
+            foreach (var same in idle.GroupBy(ClientName, StringComparer.OrdinalIgnoreCase))
             {
-                if (client != null && Claim(claimed, client))
-                    continue;
-                var name = client == null ? "agent" : string.IsNullOrEmpty(client.ClientTitle) ? client.ClientName ?? "agent" : client.ClientTitle!;
-                AddAgent(name, "đã kết nối", null, null, client?.ClientVersion);
+                var count = same.Count();
+                var sessions = same.Select(client => client == null ? "agent" :
+                    $"{ClientName(client)} {client.ClientVersion} · {ShortSession(client.SessionId)}".Trim());
+                AddAgent(same.Key, count > 1 ? $"{count} phiên đã kết nối" : "đã kết nối", count > 1 ? "×" + count : null, null,
+                    string.Join("\n", sessions));
                 rows++;
             }
 
@@ -624,6 +627,8 @@ namespace Feeder.MCP.Editor.UI
 
             var taskLabel = new Label(task);
             taskLabel.AddToClassList("mb-agent__task");
+            if (string.IsNullOrEmpty(tooltip))
+                row.tooltip = name + "\n" + task;
             row.Add(head);
             row.Add(taskLabel);
             _agents?.Add(row);
@@ -631,6 +636,12 @@ namespace Feeder.MCP.Editor.UI
         }
 
         private static string Owner(string owner) => owner.Length > 0 ? owner : "agent";
+
+        private static string ClientName(McpClientData? client) => client == null ? "agent"
+            : !string.IsNullOrEmpty(client.ClientTitle) ? client.ClientTitle!
+            : !string.IsNullOrEmpty(client.ClientName) ? client.ClientName! : "agent";
+
+        private static string ShortSession(string? session) => string.IsNullOrEmpty(session) ? "-" : session!.Length > 8 ? session.Substring(0, 8) : session;
 
         private static TimeSpan Age(long unixMs)
         {
