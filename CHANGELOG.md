@@ -2,6 +2,16 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.5.0] - 2026-12-15
+
+### Added
+- `playtest action=init`: viết sẵn khung `Docs/Playtest.md` cho project chưa có file (setup, danh sách nút tìm thấy trong scene đang mở kèm trạng thái hiện/ẩn, flow `smoke` chỉ chụp ảnh, không bấm gì). `overwrite=true` để ghi đè.
+- `playtest action=cursor`: trả hướng dẫn đổi con trỏ.
+- `editor-application-set-state` khi vào play mode trả thêm trường `hint`, nhắc dùng `playtest` thay cho vào play bằng tay, hoặc chạy `init` khi project chưa có `Playtest.md`.
+
+### Changed
+- Skill `matrix-playmode` bỏ phần đổi con trỏ (chuyển sang `playtest action=cursor`), nhẹ hơn khoảng 1,5k token mỗi lần mở. Mục file thiếu giờ chỉ tới `action=init`.
+
 ## [VTC 2.4.1] - 2026-12-15
 
 ### Changed

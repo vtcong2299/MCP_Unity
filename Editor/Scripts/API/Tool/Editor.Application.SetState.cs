@@ -60,7 +60,7 @@ namespace Feeder.MCP.Editor.API
                     EditorApplication.isPaused = isPaused.Value;
 
                 if (!changesPlayMode || string.IsNullOrWhiteSpace(requestId))
-                    return PlayModeWait.Result(requestId);
+                    return PlayModeWait.Result(requestId, isPlaying);
 
                 PlayModeWait.Add(requestId!, isPlaying);
                 return ResponseCallTool.Processing(isPlaying ? "Entering play mode..." : "Leaving play mode...").SetRequestID(requestId);
@@ -94,7 +94,7 @@ namespace Feeder.MCP.Editor.API
             _pending = true;
         }
 
-        public static ResponseCallTool Result(string? requestId)
+        public static ResponseCallTool Result(string? requestId, bool enteredPlay = false)
         {
             var reflector = MatrixPluginEditor.Instance.Reflector ?? throw new Exception("Reflector is not available.");
             var result = new Feeder.Json.Nodes.JsonObject
@@ -102,6 +102,10 @@ namespace Feeder.MCP.Editor.API
                 ["result"] = Feeder.Json.JsonSerializer.SerializeToNode(EditorStatsData.FromEditor(), reflector.JsonSerializerOptions),
                 ["compilationFailed"] = UnityEditor.EditorUtility.scriptCompilationFailed,
             };
+            if (enteredPlay)
+                result["hint"] = Feeder.MCP.Editor.Playtest.PlaytestFile.Find(Feeder.MCP.Editor.Playtest.PlaytestRunner.ProjectRoot) == null
+                    ? "No Playtest.md yet: playtest action=init writes a starter one; flows replace manual play-mode checks (skill matrix-playmode)."
+                    : "To check a change, run a Playtest.md flow with the playtest tool: one call instead of play, shots and logs (skill matrix-playmode).";
             return ResponseCallTool.SuccessStructured(result).SetRequestID(requestId);
         }
 
@@ -132,7 +136,7 @@ namespace Feeder.MCP.Editor.API
                 if (!reached && !refused && !expired)
                     return true;
                 var response = reached
-                    ? Result(entry.RequestId)
+                    ? Result(entry.RequestId, entry.IsPlaying)
                     : refused
                         ? ResponseCallTool.Error(UnityEditor.EditorUtility.scriptCompilationFailed
                             ? $"Unity refused to enter play mode: the project has compilation errors.\n{ScriptUtils.GetCompilationErrorDetails()}"

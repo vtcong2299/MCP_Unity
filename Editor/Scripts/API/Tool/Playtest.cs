@@ -21,11 +21,12 @@ namespace Feeder.MCP.Editor.API
         )]
         [AiSkillDescription("Run a flow of the project's Docs/Playtest.md in play mode with one call: the runner hides what covers the screen, clicks uGUI buttons through a visible cursor as soon as each is reachable, checks panels, takes settled shots, fails on console errors, restores PlayerPrefs and save files, and answers with a step table and a contact sheet.")]
         [AiSkillBody(SkillBody)]
-        [Description("Run a playtest flow from the project's Playtest.md. action = run | status | stop | list. " +
-            "run enters play mode when needed and answers after play mode ends, with a step table, the save side effects, a contact sheet and a report path.")]
+        [Description("Run a playtest flow from the project's Playtest.md. action = run | status | stop | list | init | cursor. " +
+            "run enters play mode when needed and answers after play mode ends, with a step table, the save side effects, a contact sheet and a report path. " +
+            "init writes a starter Playtest.md when the project has none.")]
         public ResponseCallTool Run
         (
-            [Description("run | status | stop | list")]
+            [Description("run | status | stop | list | init | cursor")]
             string action = "status",
             [Description("run: the flow name, the text after '## Flow:'.")]
             string? flow = null,
@@ -37,6 +38,8 @@ namespace Feeder.MCP.Editor.API
             bool? cursor = null,
             [Description("run: true keeps play mode on after the flow when the run entered it.")]
             bool stay = false,
+            [Description("init: true replaces an existing file.")]
+            bool overwrite = false,
             [RequestID]
             string? requestId = null
         )
@@ -65,8 +68,13 @@ namespace Feeder.MCP.Editor.API
                     case "list":
                         try { return ResponseCallTool.Success(PlaytestRunner.LoadFile(file).Describe()); }
                         catch (Exception e) { return ResponseCallTool.Error(e.Message); }
+                    case "init":
+                        try { return ResponseCallTool.Success(PlaytestInit.Write(file, overwrite)); }
+                        catch (Exception e) { return ResponseCallTool.Error(e.Message); }
+                    case "cursor":
+                        return ResponseCallTool.Success(Skill_Playtest.CursorGuide.Trim());
                     default:
-                        return ResponseCallTool.Error($"Unknown action '{action}'. Use run, status, stop or list.");
+                        return ResponseCallTool.Error($"Unknown action '{action}'. Use run, status, stop, list, init or cursor.");
                 }
             });
         }
@@ -76,6 +84,8 @@ namespace Feeder.MCP.Editor.API
 - `list`: flows of the file, or its parse errors.
 - `run` + `flow`: plays it; `speed`, `cursor=false`, `stay=true`, `file` are optional. The answer comes after play mode ends and saves are restored; any console error fails the run; show the contact sheet line it gives.
 - `status`: the live step, or the last report. `stop`: ends a run.
+- `init`: writes a starter Docs/Playtest.md (setup, the buttons found in the loaded scenes, a `smoke` flow that clicks nothing); `overwrite=true` replaces one.
+- `cursor`: the guide to changing the cursor.
 
 File format, verbs, reading failures and changing the cursor: skill `" + Skill_Playtest.SkillId + "`.";
     }

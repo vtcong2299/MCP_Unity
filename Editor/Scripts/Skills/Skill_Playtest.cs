@@ -69,7 +69,9 @@ cases. It starts with a small context, so the same calls cost several times less
 
 Call `playtest` with `action=list`. It prints the flows or the parse errors.
 
-**Missing** (no `Docs/Playtest.md`, `docs/` or `ProjectDocs/`): write it before running anything.
+**Missing** (no `Docs/Playtest.md`, `docs/` or `ProjectDocs/`): call `playtest` with `action=init` first. It writes a
+starter file: the setup, the buttons found in the loaded scenes (run it in play mode to include UI built at runtime)
+and a `smoke` flow that only takes a shot. Run `smoke`, then write the real flows from the button list (1.2, 1.3).
 
 **Out of date** when any of these holds; update the file first, then run what was asked:
 
@@ -266,6 +268,13 @@ runner works either way. Turning it on is a project decision: see `matrix-setup-
 that only appears from the second run on is most likely a static field that is not reset.
 
 ## Changing the cursor
+
+The cursor (sprites, timings, colors, extra layers) is changed from the project, never the package: call `playtest`
+with `action=cursor` for the guide.
+";
+
+        public const string CursorGuide = @"
+# Changing the playtest cursor
 
 The default cursor is the Matrix glitch arrow. A project changes it without touching the package:
 
