@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.4.1] - 2026-12-15
+
+### Changed
+- Skill `matrix-playmode` có thêm mục Token budget: mỗi flow một lần gọi `playtest`, không gọi lặp để chờ, đọc log/tool/RQL có lọc, và giao việc play mode lặp lại cho subagent (subagent phải trả bằng chứng, agent chính tự xem contact sheet).
+- Skill `matrix-script-execute` có thêm mục One call, many checks: gộp nhiều kiểm tra vào một lần gọi, trả một bảng, dừng ở lỗi đầu tiên.
+
 ## [VTC 2.4.0] - 2026-12-08
 
 ### Added

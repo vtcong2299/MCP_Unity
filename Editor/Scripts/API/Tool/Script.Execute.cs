@@ -44,6 +44,19 @@ namespace Feeder.MCP.Editor.API
             "A call that runs longer than the project's tool timeout fails with a timeout. For code that is slow on purpose " +
             "(a bake, a long simulation) pass `timeoutSeconds`; the server caps it (30 minutes by default). " +
             "A domain reload cuts the call off: the error says so, and the code may have run in part.\n\n" +
+            "## One call, many checks\n\n" +
+            "Every call re-reads the whole conversation, so ten small calls cost about ten times one. Put related checks in one " +
+            "call that returns one compact table, and stop at the first failure with the check's name, so later checks do not " +
+            "run on a broken state. Return the values you need, not whole objects.\n\n" +
+            "```csharp\n" +
+            "var log = new System.Text.StringBuilder();\n" +
+            "bool Check(string name, bool ok, object seen) { log.AppendLine($\"{(ok ? \"ok  \" : \"FAIL\")} {name}: {seen}\"); return ok; }\n" +
+            "var player = GameObject.Find(\"Player\");\n" +
+            "if (!Check(\"player exists\", player, player ? player.name : \"null\")) return log.ToString();\n" +
+            "var rb = player.GetComponent<Rigidbody>();\n" +
+            "if (!Check(\"rigidbody dynamic\", rb && !rb.isKinematic, rb ? (object)rb.isKinematic : \"no Rigidbody\")) return log.ToString();\n" +
+            "return log.ToString();\n" +
+            "```\n\n" +
             "## Keeping data between calls\n\n" +
             "Running the same code again reuses the assembly loaded for it, so its `static` fields keep their values between " +
             "those runs (a counter goes 1, 2, 3) until a domain reload (compile, entering play mode) clears them. Any change to " +

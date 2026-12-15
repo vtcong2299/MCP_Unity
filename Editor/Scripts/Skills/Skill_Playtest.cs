@@ -9,7 +9,7 @@ namespace Feeder.MCP.Editor.API
         public const string SkillId = "matrix-playmode";
 
         [AiSkill(SkillId,
-@"Use whenever you enter play mode to work: checking a change, a review or a playtest. Drive the game with the 'playtest' tool, start to finish without asking: one call runs a flow from the project's Docs/Playtest.md in play mode, clicks uGUI buttons through a visible cursor, waits for panels to settle before shots, fails on console errors, puts PlayerPrefs and save files back, and answers with a step table and a contact sheet. Covers finding the UI, writing or fixing Playtest.md, keeping rewards and purchases out of flows, reading a result and changing the cursor.")]
+@"Use whenever you enter play mode to work: checking a change, a review or a playtest. Drive the game with the 'playtest' tool, start to finish without asking: one call runs a flow from the project's Docs/Playtest.md in play mode, clicks uGUI buttons through a visible cursor, waits for panels to settle before shots, fails on console errors, puts PlayerPrefs and save files back, and answers with a step table and a contact sheet. Covers finding the UI, writing or fixing Playtest.md, keeping rewards and purchases out of flows, reading a result and changing the cursor, plus the token budget: few calls, batched checks, and handing repeated play-mode work to a subagent that reports evidence.")]
         public static string Markdown => @"
 # Play mode
 
@@ -25,6 +25,35 @@ for a playtest; when a step cannot be expressed, say which verb is missing.
 - Each problem gets at most two fixes of the file (section 4); then report it as it is.
 - Stop only for a real block: another person's session is in play mode (`matrix-shared-editor`), compile errors
   you did not cause, or a flow that cannot avoid destroying data that is not the agent's.
+
+## Token budget
+
+Every tool call re-reads the whole conversation, so cost follows the number of calls times the length of the
+session, not the size of the answers: a shot is 250-700 tokens, one call late in a 200k-token session costs 200k.
+Keep calls few:
+
+- One `playtest` call per flow. Do not rebuild a run by hand from `editor-application-set-state`, screenshots
+  and `console-get-logs`.
+- Checks a flow cannot express (values, counts, states): one `script-execute` that runs them all, returns one
+  table and stops at the first failure with the check's name (`matrix-script-execute`, One call, many checks).
+- No polling: do not call `editor-health`, `editor-lock-status` or screenshots in a loop to wait; the run waits.
+- Narrow reads: `console-get-logs` errors only with a small count, `unity-tool-list` with a regex, `rql-query`
+  selecting only the columns you need.
+
+### Hand repeated work to a subagent
+
+When the client can start subagents and the session is already long (past about 80k tokens), give repeated
+play-mode work to one: running flows again after a fix, reading values or the console, going through a list of
+cases. It starts with a small context, so the same calls cost several times less, and only its report comes back.
+
+- It knows only its brief: the flows or checks to run, what changed and why, what counts as a pass, and to follow
+  `matrix-playmode` and `matrix-shared-editor` (it takes and releases the editor lock itself).
+- Ask for evidence, not a verdict: per check the value or log line it saw, the value expected, and the report and
+  contact sheet paths. A bare ""passed"" is not a result.
+- Keep judgment of the picture and of the game's feel in the main session: open the contact sheet yourself before
+  you report. Do not give visual judgment to a small (Haiku-class) model; mechanical checks are fine for it.
+- One agent in play mode at a time: while the subagent runs, the main session does not enter play mode.
+- When its report contradicts what you know, rerun that one check yourself before believing either.
 
 ## 0. Tool and Editor
 
