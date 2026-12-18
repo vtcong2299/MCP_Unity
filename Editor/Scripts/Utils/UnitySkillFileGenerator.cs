@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -40,14 +41,15 @@ namespace Feeder.MCP.Editor.Utils
         /// </summary>
         public override bool IncludeInputSchemaPropertyDescriptions => false;
 
-        bool vfxToolsEnabled;
-
-        /// <inheritdoc/>
-        public override bool Generate(IEnumerable<IRunTool> tools, string skillsPath, string host)
+        /// <summary>
+        /// Names of the enabled tools, null while they are not loaded. Asked from the tool manager: the tools passed
+        /// to Generate are only those in SkillTools, which never lists a vfx-* tool.
+        /// </summary>
+        internal Func<IEnumerable<string>?> EnabledTools { get; set; } = () =>
         {
-            vfxToolsEnabled = tools?.Any(t => t.Name.StartsWith("vfx-")) == true;
-            return base.Generate(tools!, skillsPath, host);
-        }
+            var manager = MatrixPluginEditor.Instance.Tools;
+            return manager?.GetAllTools().Where(t => manager.IsToolEnabled(t.Name)).Select(t => t.Name);
+        };
 
         /// <summary>
         /// The experimental VFX skill is written only while a vfx-* tool is enabled, so agents of
@@ -56,10 +58,11 @@ namespace Feeder.MCP.Editor.Utils
         public override bool Generate(IEnumerable<ISkillContent> skills, string skillsPath)
         {
             RemoveRetiredGuides(skillsPath);
-            if (vfxToolsEnabled || skills == null)
+            var enabled = EnabledTools();
+            if (skills == null || enabled?.Any(name => name.StartsWith("vfx-")) == true)
                 return base.Generate(skills!, skillsPath);
             var vfx = skills.Where(s => s.Name == Skill_Vfx.SkillId).ToList();
-            if (vfx.Count > 0)
+            if (enabled != null && vfx.Count > 0)
                 base.Delete(vfx, skillsPath);
             return base.Generate(skills.Except(vfx), skillsPath);
         }

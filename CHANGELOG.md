@@ -2,6 +2,12 @@
 
 All notable changes to this package are documented here.
 
+## [VTC 2.5.1] - 2026-12-18
+
+### Fixed
+- Skill `matrix-vfx` không được sinh, và bị xóa nếu đã có, dù tool `vfx-*` đang bật. Generator giờ kiểm tra mọi tool đang bật, thay vì chỉ các tool có skill riêng.
+- Update package lên version mới thì skill được sinh lại ở lần mở Unity kế tiếp, kể cả khi nội dung skill không đổi.
+
 ## [VTC 2.5.0] - 2026-12-15
 
 ### Added

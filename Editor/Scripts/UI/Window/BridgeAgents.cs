@@ -193,7 +193,8 @@ namespace Feeder.MCP.Editor.UI
             var folders = MatrixPluginEditor.AutoConfigureAgentIds
                 .Select(id => $"{id}={AiAgentCatalog.GetByAgentId(id)?.SkillsPath}")
                 .OrderBy(entry => entry, StringComparer.Ordinal);
-            return $"{MatrixPlugin.Version}|{SkillTextsHash()}|{string.Join(",", folders)}|{string.Join(",", enabled)}";
+            var package = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(BridgeAgents).Assembly)?.version;
+            return $"{MatrixPlugin.Version}|{package}|{SkillTextsHash()}|{string.Join(",", folders)}|{string.Join(",", enabled)}";
         }
 
         static string SkillTextsHash()
